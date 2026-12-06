@@ -72,7 +72,7 @@ def render(manifest: list[dict], scans: Path) -> tuple[str, str, list[dict]]:
         day = day or scanned_on(own_docs[0])
         image = f"{REGISTRY}/{entry['image']}"
         own = findings(own_docs)
-        rows = [(f"`{entry['image']}`", count(own))]
+        rows = [(f"`{image}`", count(own))]
         rows += [(f"`{cell(r['label'])}`", count(findings([load(r["file"])]))) for r in entry["refs"]]
         readme += [f"### {entry['image']}", ""] + table(rows) + [""]
         status += [f"## {entry['image']}", "", *findings_table(own, dev_docs)]
@@ -87,7 +87,8 @@ def render(manifest: list[dict], scans: Path) -> tuple[str, str, list[dict]]:
                 issue["images"].append(image)
     readme.append(
         f"Known vulnerabilities for linux/amd64 found by Grype on {day}. Each CVE counts once. "
-        "The other rows are stock images that could stand in for ours. Re-scanned daily. "
+        "The first row is the image from this repository and the other rows are stock images that "
+        "could stand in for it. Re-scanned daily. "
         "[Full findings](docs/security-status.md)."
     )
     head = [

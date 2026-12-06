@@ -1,5 +1,5 @@
 # Comparison images for the README table: label | base image | install command, if any.
-eclipse-temurin:21-jre | eclipse-temurin:21-jre
+docker.io/library/eclipse-temurin:21-jre | eclipse-temurin:21-jre
 cgr.dev/chainguard/jre:latest (newest Java, not 21) | cgr.dev/chainguard/jre:latest
-ubuntu:24.04 + openjdk-21-jre-headless | ubuntu:24.04 | apt-get update && apt-get install -y --no-install-recommends openjdk-21-jre-headless
-debian:12-slim + Temurin 21 JRE | debian:12-slim | apt-get update && apt-get install -y --no-install-recommends ca-certificates wget gnupg && wget -qO- https://packages.adoptium.net/artifactory/api/gpg/key/public | gpg --dearmor > /usr/share/keyrings/adoptium.gpg && echo 'deb [signed-by=/usr/share/keyrings/adoptium.gpg] https://packages.adoptium.net/artifactory/deb bookworm main' > /etc/apt/sources.list.d/adoptium.list && apt-get update && apt-get install -y --no-install-recommends temurin-21-jre && apt-get purge -y wget gnupg && apt-get autoremove -y
+docker.io/library/ubuntu:24.04 + openjdk-21-jre-headless | ubuntu:24.04 | apt-get update && apt-get install -y --no-install-recommends openjdk-21-jre-headless
+docker.io/library/debian:12-slim + Temurin 21 JRE | debian:12-slim | apt-get update && apt-get install -y --no-install-recommends ca-certificates wget gnupg && wget -qO- https://packages.adoptium.net/artifactory/api/gpg/key/public | gpg --dearmor > /usr/share/keyrings/adoptium.gpg && echo 'deb [signed-by=/usr/share/keyrings/adoptium.gpg] https://packages.adoptium.net/artifactory/deb bookworm main' > /etc/apt/sources.list.d/adoptium.list && apt-get update && apt-get install -y --no-install-recommends temurin-21-jre && apt-get purge -y wget gnupg && apt-get autoremove -y
