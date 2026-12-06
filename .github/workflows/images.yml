@@ -63,12 +63,12 @@ jobs:
         run: |
           # A push rebuilds only the images whose own configuration changed. Changes to the
           # shared script or this workflow take effect at the next build, or by hand.
+          wanted="$IMAGE"
+          [ "$wanted" != all ] || wanted="$(ls images)"
           if [ "$EVENT" = push ]; then
             changed="$(git diff --name-only "$BEFORE" "$GITHUB_SHA" -- images/ 2>/dev/null || true)"
-            IMAGE=none
-            echo "$changed" | grep -q '^images/mongod' && IMAGE=mongod
-            echo "$changed" | grep -q '^images/mongosh' && { [ "$IMAGE" = mongod ] && IMAGE=all || IMAGE=mongosh; }
-            echo "changed: ${changed:-nothing under images/}, building: $IMAGE"
+            wanted="$(echo "$changed" | sed -n 's#^images/\([^/]*\)/.*#\1#p' | sort -u)"
+            echo "changed: ${changed:-nothing under images/}, building: ${wanted:-none}"
           fi
           # The key in this repo must be the one the apk repository serves.
           curl -fsSL "$APK_REPO/mongodb-wolfi.rsa.pub" | cmp - mongodb-wolfi.rsa.pub
@@ -77,7 +77,7 @@ jobs:
           # The newest MongoDB line's image is GitHub's latest release here.
           newest="$(echo "$tags" | { grep -E '^v[0-9]+[.][0-9]+[.]' || true; } | sed 's/^v//' | cut -d. -f1,2 | sort -V | tail -n 1)"
           for name in mongod mongosh; do
-            [ "$IMAGE" = all ] || [ "$IMAGE" = "$name" ] || continue
+            echo "$wanted" | grep -qx "$name" || continue
             # The release list is newest first. mongod gets the newest release of each MongoDB
             # line, mongosh its newest release.
             case "$name" in
@@ -123,7 +123,7 @@ jobs:
         env:
           NAME: ${{ matrix.build.name }}
           VERSION: ${{ matrix.build.version }}
-        run: ./images.sh "$VERSION" test
+        run: ./images.sh "$NAME" "$VERSION" test
 
   publish:
     needs: [plan, test]
@@ -173,7 +173,7 @@ jobs:
           FIXED: ${{ steps.tags.outputs.fixed }}
         run: |
           export DOCKER_CONFIG="$HOME/.docker"
-          ./images.sh "$VERSION" publish "$IMAGE" "$FIXED" "$VERSION" "$(echo "$VERSION" | cut -d. -f1,2)"
+          ./images.sh "$NAME" "$VERSION" publish "$IMAGE" "$FIXED" "$VERSION" "$(echo "$VERSION" | cut -d. -f1,2)"
 
       # Keyless signatures tied to this workflow, checked with cosign verify.
       - name: Sign

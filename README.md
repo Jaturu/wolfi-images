@@ -106,7 +106,7 @@ Chart releases never rebuild the images, and image changes never touch the chart
 
 ## Build locally
 
-Needs Docker and Python 3. `./images.sh <version> test` builds both variants for the host's
+Needs Docker and Python 3. `./images.sh <name> <version> test` builds both variants of `images/<name>` for the host's
 architecture from the published apk repository and runs the smoke test. `make test-all` runs
 the chart checks and needs helm with the helm-unittest plugin, kubeconform, helm-docs and
 shellcheck.
