@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Prints the JSON list of images to build, one entry per image and version.
 # EVENT is schedule, push or workflow_dispatch. A schedule builds only versions with no image yet,
-# a push only the folders it changed (BEFORE..SHA), a dispatch IMAGE (all or a folder) at VERSION.
+# a push only the folders whose image files it changed (BEFORE..SHA), a dispatch IMAGE (all or a
+# folder) at VERSION. references.txt only feeds the rescan.
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -12,7 +13,7 @@ REGISTRY=ghcr.io/jaturu
 log() { echo "$*" >&2; }
 
 if [ "$EVENT" = push ]; then
-    changed="$(git diff --name-only "$BEFORE" "$SHA" -- images/ 2>/dev/null || true)"
+    changed="$(git diff --name-only "$BEFORE" "$SHA" -- images/ ':!images/*/references.txt' 2>/dev/null || true)"
     wanted="$(echo "$changed" | sed -n 's#^images/\([^/]*\)/.*#\1#p' | sort -u)"
     log "changed: ${changed:-nothing under images/}"
 elif [ "$IMAGE" = all ]; then
