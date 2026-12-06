@@ -28,6 +28,6 @@ test-schema:        ## Validate the rendered scenarios with kubeconform
 > tests/schema.sh
 
 lint-files:         ## shellcheck the scripts
-> shellcheck -S warning tests/*.sh images.sh
+> shellcheck -S warning -x tests/*.sh images.sh images/*/smoke.sh
 
 test-all: test lint-files docs-check   ## Everything
