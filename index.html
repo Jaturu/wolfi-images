@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>wolfi-images Helm repository | Jaturu</title>
+<meta name="description" content="Helm repository for the mongod chart from Jaturu/wolfi-images: a single MongoDB mongod on minimal Wolfi images.">
+<link rel="canonical" href="https://jaturu.github.io/wolfi-images/">
+<meta name="color-scheme" content="dark">
+<style>
+body {
+  margin: 0; min-height: 100vh; color: #e4e5ee; background-color: #05060f;
+  background-image: radial-gradient(ellipse 70% 55% at 0% 100%, rgba(52, 44, 140, .45), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 100% 0%, rgba(92, 50, 150, .22), transparent 70%);
+  background-attachment: fixed;
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+main { max-width: 46rem; margin: 0 auto; padding: 3.5rem 1.25rem; }
+h1 { font-size: 1.8rem; margin: 0 0 .5rem; }
+h2 { font-size: 1rem; margin: 2rem 0 .5rem; }
+p { color: #9a9db3; }
+a { color: #9aa8ff; text-decoration: none; }
+a:hover { text-decoration: underline; }
+pre {
+  background: rgba(22, 23, 42, .7); border: 1px solid rgba(140, 140, 220, .16);
+  border-radius: 8px; padding: .9rem 1rem; overflow-x: auto; font-size: .9rem;
+}
+</style>
+</head>
+<body>
+<main>
+<h1>wolfi-images Helm repository</h1>
+<p>The <code>mongod</code> chart runs a single MongoDB mongod from the minimal
+<code>ghcr.io/jaturu/mongod</code> image on Wolfi. Source and documentation are in
+<a href="https://github.com/Jaturu/wolfi-images">Jaturu/wolfi-images</a>.</p>
+<h2>Add the repository</h2>
+<pre>helm repo add wolfi-images https://jaturu.github.io/wolfi-images
+helm repo update
+helm install mongod wolfi-images/mongod --namespace db --create-namespace</pre>
+<h2>Or install from OCI</h2>
+<pre>helm install mongod oci://ghcr.io/jaturu/charts/mongod --namespace db --create-namespace</pre>
+<p><a href="index.yaml">index.yaml</a> · <a href="https://github.com/Jaturu/wolfi-images/tree/main/charts/mongod">Chart README</a> · <a href="https://jaturu.github.io/">All Jaturu projects</a></p>
+</main>
+</body>
+</html>
