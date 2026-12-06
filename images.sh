@@ -3,6 +3,7 @@
 # Usage: ./images.sh <name> <version> test                   build both variants for this host and smoke test them
 #        ./images.sh <name> <version> publish <image> <tag>...  push both variants, -dev adds its suffix
 # <version> is the image's package version. Its first two parts are the line, mongod-9.0 for 9.0.8-r0.
+# JAVA_VERSION pins openjdk-21-jre-headless in the images that combine Java with another package.
 # REPO overrides the apk repository, a URL or a local directory such as publish.sh's site/.
 set -euo pipefail
 
@@ -28,7 +29,7 @@ apko() { docker run --rm --user "$(id -u):$(id -g)" "${mounts[@]}" "$APKO" "$@";
 
 # Each variant's config, with its package versions locked so tests and publishing match.
 for v in "${VARIANTS[@]}"; do
-    sed -e "s#@VERSION@#$version#" -e "s#@LINE@#$line#" -e "s#@REPO@#$repo#" "images/$NAME/apko$v.yaml" > "work-images/$NAME$v.yaml"
+    sed -e "s#@VERSION@#$version#" -e "s#@LINE@#$line#" -e "s#@REPO@#$repo#" -e "s#@JAVA_VERSION@#${JAVA_VERSION:-}#" "images/$NAME/apko$v.yaml" > "work-images/$NAME$v.yaml"
     apko lock "$NAME$v.yaml" --output "$NAME$v.lock.json"
 done
 
