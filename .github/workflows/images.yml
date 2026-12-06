@@ -104,6 +104,7 @@ jobs:
       contents: write
       packages: write
       id-token: write
+      attestations: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -152,6 +153,65 @@ jobs:
             cosign sign --yes "$ref"
           done
 
+      # The digest of each variant's index and of its image for each architecture.
+      - name: Digests
+        id: digests
+        env:
+          IMAGE: ghcr.io/jaturu/${{ matrix.build.image }}
+          FIXED: ${{ steps.tags.outputs.fixed }}
+        run: |
+          for v in "" -dev; do
+            docker buildx imagetools inspect "$IMAGE:$FIXED$v" --format '{{json .Manifest}}' > "work-images/index$v.json"
+            echo "index${v/-/_}=$(jq -r .digest "work-images/index$v.json")" >> "$GITHUB_OUTPUT"
+          done
+
+      # apko's SPDX SBOMs as signed attestations: the index's on the index, each image's on that image.
+      - name: Attest SBOMs
+        env:
+          IMAGE: ghcr.io/jaturu/${{ matrix.build.image }}
+        run: |
+          for v in "" -dev; do
+            index="$(jq -r .digest "work-images/index$v.json")"
+            cosign attest --yes --type spdxjson --predicate "work-images/sbom$v/sbom-index.spdx.json" "$IMAGE@$index"
+            for arch in x86_64 aarch64; do
+              platform=amd64; [ "$arch" = x86_64 ] || platform=arm64
+              digest="$(jq -r --arg p "$platform" '.manifests[] | select(.platform.architecture == $p) | .digest' "work-images/index$v.json")"
+              cosign attest --yes --type spdxjson --predicate "work-images/sbom$v/sbom-$arch.spdx.json" "$IMAGE@$digest"
+            done
+          done
+
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8  # v4.2.2
+        with:
+          subject-name: ghcr.io/jaturu/${{ matrix.build.image }}
+          subject-digest: ${{ steps.digests.outputs.index }}
+          push-to-registry: true
+
+      - name: Attest build provenance, -dev
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8  # v4.2.2
+        with:
+          subject-name: ghcr.io/jaturu/${{ matrix.build.image }}
+          subject-digest: ${{ steps.digests.outputs.index_dev }}
+          push-to-registry: true
+
+      # Known vulnerabilities at build time in the x86_64 image, for the release notes, never a gate.
+      # The image scan matches Wolfi's advisories. apko's SBOM has no distro and over-matches by CPE.
+      - name: Scan
+        env:
+          SCANNERS: ghcr.io/jaturu/scanners:latest
+          IMAGE: ghcr.io/jaturu/${{ matrix.build.image }}
+        run: |
+          for v in "" -dev; do
+            index="$(jq -r .digest "work-images/index$v.json")"
+            docker run --rm --entrypoint grype "$SCANNERS" "registry:$IMAGE@$index" --platform linux/amd64 \
+              --output json > "work-images/grype$v.json"
+            jq -r --arg v "$v" '[.matches[].vulnerability | {id, severity}] | unique as $u
+              | ["Critical", "High", "Medium", "Low"]
+              | map(. as $s | "\([$u[] | select(.severity == $s)] | length) \($s | ascii_downcase)")
+              | "Grype at build time, x86_64\($v): \(join(", "))."' "work-images/grype$v.json" >> work-images/scan.md
+          done
+          cat work-images/scan.md
+
       # One release per image build, with the digests and every package at its exact version.
       - name: Release
         env:
@@ -183,6 +243,8 @@ jobs:
             echo "| \`$IMAGE:$FIXED-dev\` | \`$(cut -d@ -f2 work-images/refs-dev.txt | head -1)\` |"
             echo
             echo "The lock files list every package in each image at its exact version."
+            cat work-images/scan.md
+            echo "The images carry signed SPDX SBOMs and SLSA build provenance."
             echo "Check a signature with \`cosign verify $IMAGE:$FIXED --certificate-identity-regexp '^https://github.com/$GITHUB_REPOSITORY/' --certificate-oidc-issuer https://token.actions.githubusercontent.com\`."
           } > notes.md
           cp "work-images/$NAME.lock.json" "$base-$FIXED.lock.json"

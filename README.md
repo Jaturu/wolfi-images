@@ -109,6 +109,16 @@ cosign verify ghcr.io/jaturu/mongod:8.0 \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
 
+Images built since the move to this name also carry apko's SPDX SBOM as a signed attestation and
+SLSA build provenance. The release notes list the Grype counts at build time.
+
+```sh
+cosign verify-attestation --type spdxjson ghcr.io/jaturu/java21-jre-headless \
+  --certificate-identity-regexp '^https://github.com/Jaturu/wolfi-images/' \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com
+gh attestation verify oci://ghcr.io/jaturu/java21-jre-headless --repo Jaturu/wolfi-images
+```
+
 ## Helm chart
 
 `charts/mongod` runs one standalone mongod from the minimal image, with a PersistentVolumeClaim,
