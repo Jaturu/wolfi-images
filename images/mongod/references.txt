@@ -1,0 +1,3 @@
+# Comparison images for the README table: label | base image | install command, if any.
+# @LINE@ is the MongoDB line.
+mongo:@LINE@ | mongo:@LINE@
