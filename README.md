@@ -128,6 +128,38 @@ and needs Docker and a signed in gh.
 |---|---|---|---|---|
 | **`mongosh:2.14`** | **0** | **0** | **0** | **0** |
 
+### java21-jre-headless:latest
+
+| Image | Critical | High | Medium | Low |
+|---|---|---|---|---|
+| **`java21-jre-headless:latest`** | **0** | **0** | **0** | **0** |
+| `eclipse-temurin:21-jre` | 0 | 0 | 63 | 5 |
+| `cgr.dev/chainguard/jre:latest (newest Java, not 21)` | 0 | 0 | 3 | 0 |
+| `ubuntu:24.04 + openjdk-21-jre-headless` | 0 | 0 | 34 | 6 |
+| `debian:12-slim + Temurin 21 JRE` | 1 | 34 | 66 | 11 |
+
+### java21-mongod-8.0:latest
+
+| Image | Critical | High | Medium | Low |
+|---|---|---|---|---|
+| **`java21-mongod-8.0:latest`** | **0** | **0** | **0** | **0** |
+| `eclipse-temurin:21-jre` | 0 | 0 | 63 | 5 |
+| `cgr.dev/chainguard/jre:latest (newest Java, not 21)` | 0 | 0 | 3 | 0 |
+| `ubuntu:24.04 + openjdk-21-jre-headless` | 0 | 0 | 34 | 6 |
+| `debian:12-slim + Temurin 21 JRE` | 1 | 34 | 66 | 11 |
+| `mongo:8.0` | 0 | 3 | 48 | 5 |
+
+### java21-mongod-9.0:latest
+
+| Image | Critical | High | Medium | Low |
+|---|---|---|---|---|
+| **`java21-mongod-9.0:latest`** | **0** | **0** | **0** | **0** |
+| `eclipse-temurin:21-jre` | 0 | 0 | 63 | 5 |
+| `cgr.dev/chainguard/jre:latest (newest Java, not 21)` | 0 | 0 | 3 | 0 |
+| `ubuntu:24.04 + openjdk-21-jre-headless` | 0 | 0 | 34 | 6 |
+| `debian:12-slim + Temurin 21 JRE` | 1 | 34 | 66 | 11 |
+| `mongo:9.0` | 0 | 3 | 65 | 4 |
+
 Known vulnerabilities for linux/amd64 found by Grype on 2026-12-06. Each CVE counts once. The other rows are stock images that could stand in for ours. Re-scanned daily. [Full findings](docs/security-status.md).
 <!-- security-table:end -->
 
