@@ -1,4 +1,4 @@
-# mongodb-wolfi-docker
+# wolfi-images
 
 Container images and a Helm chart for MongoDB 8.0 and 9.0 `mongod` on [Wolfi](https://wolfi.dev).
 The images are assembled with [apko](https://github.com/chainguard-dev/apko) from Wolfi's packages
@@ -76,7 +76,7 @@ package in each image at its exact version. Images are signed with cosign, keyle
 
 ```sh
 cosign verify ghcr.io/jaturu/mongod:8.0 \
-  --certificate-identity-regexp '^https://github.com/Jaturu/mongodb-wolfi-docker/' \
+  --certificate-identity-regexp '^https://github.com/Jaturu/(wolfi-images|mongodb-wolfi-docker)/' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
 
@@ -95,8 +95,8 @@ helm install mongod oci://ghcr.io/jaturu/charts/mongod --namespace db --create-n
 or from the Helm repository:
 
 ```sh
-helm repo add mongodb-wolfi https://jaturu.github.io/mongodb-wolfi-docker
-helm install mongod mongodb-wolfi/mongod --namespace db --create-namespace
+helm repo add wolfi-images https://jaturu.github.io/wolfi-images
+helm install mongod wolfi-images/mongod --namespace db --create-namespace
 ```
 
 The chart has its own workflow and versions. Chart changes run lint, template unit tests,

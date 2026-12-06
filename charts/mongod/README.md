@@ -1,11 +1,11 @@
 # mongod
 
-![Version: 0.1.1](https://img.shields.io/badge/Version-0.1.1-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 8.0.38-r0](https://img.shields.io/badge/AppVersion-8.0.38--r0-informational?style=flat-square)
+![Version: 0.1.2](https://img.shields.io/badge/Version-0.1.2-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 8.0.38-r0](https://img.shields.io/badge/AppVersion-8.0.38--r0-informational?style=flat-square)
 
 A single MongoDB 8.0 mongod on Wolfi, from the minimal ghcr.io/jaturu/mongod image, with persistent storage and a locked down pod.
 
 The image is the minimal `ghcr.io/jaturu/mongod` from
-[mongodb-wolfi-docker](https://github.com/Jaturu/mongodb-wolfi-docker): mongod and its libraries,
+[wolfi-images](https://github.com/Jaturu/wolfi-images): mongod and its libraries,
 no shell, running as uid 999. The pod runs with a read only root filesystem, no capabilities and
 no service account token. The probes check the port, since the image has no shell to run a
 client in.
@@ -13,15 +13,15 @@ client in.
 ## Install
 
 ```sh
-helm install mongod oci://ghcr.io/jaturu/charts/mongod --version 0.1.1 \
+helm install mongod oci://ghcr.io/jaturu/charts/mongod --version 0.1.2 \
   --namespace db --create-namespace
 ```
 
 or from the Helm repository:
 
 ```sh
-helm repo add mongodb-wolfi https://jaturu.github.io/mongodb-wolfi-docker
-helm install mongod mongodb-wolfi/mongod --version 0.1.1 --namespace db --create-namespace
+helm repo add wolfi-images https://jaturu.github.io/wolfi-images
+helm install mongod wolfi-images/mongod --version 0.1.2 --namespace db --create-namespace
 ```
 
 Set `image.tag` to a dated tag such as `8.0.38-r0-20261201`, or `image.digest`, for an image that

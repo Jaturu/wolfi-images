@@ -47,6 +47,6 @@ archs:
   - aarch64
 
 annotations:
-  org.opencontainers.image.source: https://github.com/Jaturu/mongodb-wolfi-docker
+  org.opencontainers.image.source: https://github.com/Jaturu/wolfi-images
   org.opencontainers.image.description: mongosh and the MongoDB database tools on Wolfi, with busybox and apk
   org.opencontainers.image.licenses: Apache-2.0

@@ -6,16 +6,16 @@ description: >-
 type: application
 
 # Chart version (SemVer), bump on every chart change.
-version: 0.1.1
+version: 0.1.2
 
 # Package version of the image the chart is tested with. The default image tag.
 appVersion: "8.0.38-r0"
 
 kubeVersion: ">=1.29.0-0"
 
-home: https://github.com/Jaturu/mongodb-wolfi-docker
+home: https://github.com/Jaturu/wolfi-images
 sources:
-  - https://github.com/Jaturu/mongodb-wolfi-docker
+  - https://github.com/Jaturu/wolfi-images
   - https://github.com/Jaturu/mongodb-wolfi
 maintainers:
   - name: Jaturu
