@@ -7,18 +7,31 @@ publishes its tests. Every image is built for x86_64 and aarch64.
 
 ## Images
 
-| Image | Contents | Tags |
-| --- | --- | --- |
-| [`ghcr.io/jaturu/mongod`](images/mongod) | MongoDB server | `8.0`, `8.0.38-r0`, `9.0`, `9.0.8-r0` |
-| [`ghcr.io/jaturu/mongosh`](images/mongosh) | mongosh and the MongoDB database tools | `2.14`, `2.14.3-r0` |
-| [`ghcr.io/jaturu/java21-jre-headless`](images/java21-jre-headless) | OpenJDK 21 runtime | `latest`, `21.0.13.1-r2` |
-| [`ghcr.io/jaturu/java21-mongod-8.0`](images/java21-mongod) | OpenJDK 21 runtime with mongod 8.0 | `latest`, `21.0.13.1-r2-8.0.38-r0` |
-| [`ghcr.io/jaturu/java21-mongod-9.0`](images/java21-mongod) | OpenJDK 21 runtime with mongod 9.0 | `latest`, `21.0.13.1-r2-9.0.8-r0` |
+| Image | Contents |
+| --- | --- |
+| [`ghcr.io/jaturu/mongod`](images/mongod) | MongoDB server 8.0 and 9.0 |
+| [`ghcr.io/jaturu/mongosh`](images/mongosh) | mongosh and the MongoDB database tools |
+| [`ghcr.io/jaturu/java21-jre-headless`](images/java21-jre-headless) | OpenJDK 21 runtime |
+| [`ghcr.io/jaturu/java21-mongod-8.0`](images/java21-mongod) | OpenJDK 21 runtime with mongod 8.0 |
+| [`ghcr.io/jaturu/java21-mongod-9.0`](images/java21-mongod) | OpenJDK 21 runtime with mongod 9.0 |
 
-These tags move to each new build. Every build also gets a tag with its UTC build date that never
-moves, such as `8.0.38-r0-20261206`. Every tag has a `-dev` variant that adds busybox and apk,
-such as `8.0-dev`. The minimal images have no shell and no package manager. Each image's folder
-has its full tag list and how to run it. All tags are listed on the
+The rescan keeps this list of tags current:
+
+<!-- image-tags:start -->
+| Image | Moving tags | Newest fixed tag |
+|---|---|---|
+| [`ghcr.io/jaturu/mongod`](images/mongod) | `8.0`, `8.0.38-r0` | `8.0.38-r0-20261206` |
+| [`ghcr.io/jaturu/mongod`](images/mongod) | `9.0`, `9.0.8-r0` | `9.0.8-r0-20261206` |
+| [`ghcr.io/jaturu/mongosh`](images/mongosh) | `2.14`, `2.14.3-r0` | `2.14.3-r0-20261206` |
+| [`ghcr.io/jaturu/java21-jre-headless`](images/java21-jre-headless) | `latest`, `21.0.13.1-r2` | `21.0.13.1-r2-20261206` |
+| [`ghcr.io/jaturu/java21-mongod-8.0`](images/java21-mongod) | `latest`, `21.0.13.1-r2-8.0.38-r0` | `21.0.13.1-r2-8.0.38-r0-20261206` |
+| [`ghcr.io/jaturu/java21-mongod-9.0`](images/java21-mongod) | `latest`, `21.0.13.1-r2-9.0.8-r0` | `21.0.13.1-r2-9.0.8-r0-20261206` |
+<!-- image-tags:end -->
+
+Moving tags follow each new build. A fixed tag ends in the UTC build date and never moves. A
+second build on the same day gets `.1` after the date. Every tag has a `-dev` variant that adds
+busybox and apk, such as `8.0-dev`. The minimal images have no shell and no package manager. Each
+image's folder has how to run it. All tags are listed on the
 [packages page](https://github.com/Jaturu?tab=packages&repo_name=wolfi-images).
 
 ## When images are built

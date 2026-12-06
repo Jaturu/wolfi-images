@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Renders rescan.sh's Grype reports: the README tables, docs/security-status.md and the issues.
+"""Renders rescan.sh's output: the README security and tag tables, docs/security-status.md and the
+issues.
 
 Each CVE counts once per image. Findings mongodb-wolfi's VEX marks not affected are listed on the
 status page and not counted. The least vulnerable row of each table is bold.
@@ -9,12 +10,15 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from pathlib import Path
 
 COLUMNS = ("Critical", "High", "Medium", "Low")
 RANK = {name: i for i, name in enumerate(("Critical", "High", "Medium", "Low", "Negligible", "Unknown"))}
 REGISTRY = "ghcr.io/jaturu"
-START, END = "<!-- security-table:start -->", "<!-- security-table:end -->"
+SECURITY = ("<!-- security-table:start -->", "<!-- security-table:end -->")
+TAGS = ("<!-- image-tags:start -->", "<!-- image-tags:end -->")
+DATED = re.compile(r"-[0-9]{8}([.][0-9]+)?$")
 
 
 def cell(text: str) -> str:
@@ -97,6 +101,26 @@ def render(manifest: list[dict], scans: Path) -> tuple[str, str, list[dict]]:
     return "\n".join(readme), "\n".join(head + status), issue_list(issues)
 
 
+def tag_table(manifest: list[dict], releases: list[str]) -> str:
+    """Moving and newest fixed tags of each image, from this repo's newest release of it."""
+    out = ["| Image | Moving tags | Newest fixed tag |", "|---|---|---|"]
+    for entry in manifest:
+        name, moving = entry["image"].split(":")
+        prefix = "" if name == "mongod" else f"{name}-"
+        for release in releases:
+            rest = release[len(prefix):]
+            if release.startswith(prefix) and DATED.search(rest) and rest[:1].isdigit() and (
+                moving == "latest" or rest.startswith(f"{moving}.")
+            ):
+                version = DATED.sub("", rest)
+                out.append(
+                    f"| [`{REGISTRY}/{name}`](images/{entry['folder']}) "
+                    f"| `{moving}`, `{version}` | `{rest}` |"
+                )
+                break
+    return "\n".join(out)
+
+
 def findings_table(own: list[dict], dev_docs: list[dict]) -> list[str]:
     extra = [d for d in findings(dev_docs) if all(d["id"] != o["id"] for o in own)]
     out = []
@@ -138,11 +162,11 @@ def issue_list(issues: dict[str, dict]) -> list[dict]:
     return out
 
 
-def replace_block(text: str, block: str) -> str:
-    start, end = text.find(START), text.find(END)
+def replace_block(text: str, markers: tuple[str, str], block: str) -> str:
+    start, end = text.find(markers[0]), text.find(markers[1])
     if start < 0 or end < start:
-        raise SystemExit("README markers not found")
-    return text[: start + len(START)] + "\n" + block + "\n" + text[end:]
+        raise SystemExit(f"README marker {markers[0]} not found")
+    return text[: start + len(markers[0])] + "\n" + block + "\n" + text[end:]
 
 
 def main() -> int:
@@ -154,7 +178,9 @@ def main() -> int:
     args = parser.parse_args()
     manifest = json.loads((args.out / "manifest.json").read_text())
     readme, status, issues = render(manifest, args.out / "scans")
-    args.readme.write_text(replace_block(args.readme.read_text(), readme))
+    releases = (args.out / "releases.txt").read_text().split()
+    text = replace_block(args.readme.read_text(), SECURITY, readme)
+    args.readme.write_text(replace_block(text, TAGS, tag_table(manifest, releases)))
     args.status.parent.mkdir(parents=True, exist_ok=True)
     args.status.write_text(status + "\n")
     if args.issues:

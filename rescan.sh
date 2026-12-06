@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Scans the newest image of every folder under images/ and each folder's comparison images,
 # all for linux/amd64 with Grype from the scanners image. mongod and mongosh are matched through
-# their package SBOMs from mongodb-wolfi, with its VEX. Writes OUT/manifest.json for rescan.py.
+# their package SBOMs from mongodb-wolfi, with its VEX. Writes OUT/manifest.json and this repo's
+# release tags in OUT/releases.txt for rescan.py.
 # Usage: ./rescan.sh OUT
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -9,6 +10,7 @@ out="$(realpath -m "${1:?usage: rescan.sh OUT}")"
 mkdir -p "$out/scans"
 SCANNERS="${SCANNERS:-ghcr.io/jaturu/scanners:latest}"
 REGISTRY=ghcr.io/jaturu
+REPO="${GITHUB_REPOSITORY:-Jaturu/wolfi-images}"
 log() { echo "$*" >&2; }
 grype() { docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$out":/out --entrypoint grype "$SCANNERS" "$@"; }
 
@@ -16,6 +18,7 @@ grype() { docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$out":/out
 pkgtags="$(gh api "repos/Jaturu/mongodb-wolfi/releases?per_page=100" --jq '.[]|select(.draft|not)|.tag_name')"
 lines="$(echo "$pkgtags" | { grep -E '^v[0-9]+[.][0-9]+[.]' || true; } | sed 's/^v//' | cut -d. -f1,2 | sort -uV)"
 mongosh="$(echo "$pkgtags" | { grep -m1 '^mongosh-v' || true; } | sed 's/^mongosh-v//' | cut -d. -f1,2)"
+gh api "repos/$REPO/releases?per_page=100" --jq '.[]|select(.draft|not)|.tag_name' > "$out/releases.txt"
 gh api repos/Jaturu/mongodb-wolfi/contents/vex/mongod.openvex.json -H "Accept: application/vnd.github.raw" > "$out/vex.json"
 
 # The package SBOM of the newest release of pkg, scanned once. Prints its report's name.
