@@ -97,8 +97,39 @@ same OpenJDK update does not start a build. Images are never rebuilt on a schedu
 Every build is smoke tested on both architectures first. The mongod image takes writes and reads.
 The client image runs mongosh and a mongodump and mongorestore round trip against the published
 mongod image. The Java images run `java`, check the trust store and with mongod take a write and a
-read. A daily rescan checks the newest mongod and mongosh images and the package SBOMs against
-current vulnerability data and opens an issue when a fixable High or Critical finding appears.
+read.
+
+## Security
+
+A daily rescan checks the newest image of each folder against current vulnerability data. mongod
+and mongosh are matched through their package SBOMs from mongodb-wolfi. Each table compares one of
+our images with stock images that could take its place. A fixable High or Critical finding in our
+images opens an issue. `./rescan.sh out && ./rescan.py out` runs the same rescan locally
+and needs Docker and a signed in gh.
+
+<!-- security-table:start -->
+### mongod:8.0
+
+| Image | Critical | High | Medium | Low |
+|---|---|---|---|---|
+| **`mongod:8.0`** | **0** | **0** | **0** | **0** |
+| `mongo:8.0` | 0 | 3 | 48 | 5 |
+
+### mongod:9.0
+
+| Image | Critical | High | Medium | Low |
+|---|---|---|---|---|
+| **`mongod:9.0`** | **0** | **0** | **0** | **0** |
+| `mongo:9.0` | 0 | 3 | 65 | 4 |
+
+### mongosh:2.14
+
+| Image | Critical | High | Medium | Low |
+|---|---|---|---|---|
+| **`mongosh:2.14`** | **0** | **0** | **0** | **0** |
+
+Known vulnerabilities for linux/amd64 found by Grype on 2026-12-06. Each CVE counts once. The other rows are stock images that could stand in for ours. Re-scanned daily. [Full findings](docs/security-status.md).
+<!-- security-table:end -->
 
 Each build is a release in this repository with the image digests and a lock file listing every
 package in each image at its exact version. Images are signed with cosign, keyless:
