@@ -13,7 +13,7 @@ REGISTRY=ghcr.io/jaturu
 log() { echo "$*" >&2; }
 
 if [ "$EVENT" = push ]; then
-    changed="$(git diff --name-only "$BEFORE" "$SHA" -- images/ ':!images/*/references.txt' 2>/dev/null || true)"
+    changed="$(git diff --name-only "$BEFORE" "$SHA" -- images/ ':!images/*/references.txt' ':!images/*/README.md' 2>/dev/null || true)"
     wanted="$(echo "$changed" | sed -n 's#^images/\([^/]*\)/.*#\1#p' | sort -u)"
     log "changed: ${changed:-nothing under images/}"
 elif [ "$IMAGE" = all ]; then

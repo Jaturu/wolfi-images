@@ -11,6 +11,8 @@ on:
     branches: [main]
     paths:
       - images/**
+      - "!images/*/README.md"
+      - "!images/*/references.txt"
   workflow_dispatch:
     inputs:
       image:
