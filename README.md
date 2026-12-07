@@ -107,7 +107,7 @@ and needs Docker and a signed in gh.
 | `docker.io/library/debian:12-slim + Temurin 21 JRE` | 1 | 34 | 66 | 11 |
 | `docker.io/library/mongo:9.0` | 0 | 3 | 65 | 4 |
 
-Known vulnerabilities for linux/amd64 found by Grype on 2026-12-06. Each CVE counts once. The first row is the image from this repository and the other rows are stock images that could stand in for it. Re-scanned daily. [Full findings](docs/security-status.md).
+Known vulnerabilities for linux/amd64 found by Grype on 2026-12-07. Each CVE counts once. The first row is the image from this repository and the other rows are stock images that could stand in for it. Re-scanned daily. [Full findings](docs/security-status.md).
 <!-- security-table:end -->
 
 Each build is a release in this repository with the image digests and a lock file listing every
