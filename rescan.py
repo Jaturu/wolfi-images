@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Renders rescan.sh's output: the README security and tag tables, docs/security-status.md and the
-issues.
+"""Renders rescan.sh's output: the README security and tag tables, docs/security-status.md, the
+badge and the issues.
 
 Each CVE counts once per image. Findings mongodb-wolfi's VEX marks not affected are listed on the
 status page and not counted. The least vulnerable row of each table is bold.
@@ -46,6 +46,16 @@ def findings(docs: list[dict], key: str = "matches") -> list[dict]:
 
 def count(items: list[dict]) -> tuple[int, ...]:
     return tuple(sum(1 for i in items if i["severity"] == c) for c in COLUMNS)
+
+
+def badge(manifest: list[dict], scans: Path) -> dict:
+    """Counts over all minimal images, each CVE once, in the shields.io endpoint schema."""
+    files = sorted({f for entry in manifest for f in entry["own"]})
+    counts = count(findings([json.loads((scans / f).read_text()) for f in files]))
+    colors = ("red", "orange", "yellow", "yellowgreen")
+    color = next((c for c, n in zip(colors, counts) if n), "brightgreen")
+    message = ", ".join(f"{n} {c.lower()}" for n, c in zip(counts, COLUMNS))
+    return {"schemaVersion": 1, "label": "vulnerabilities", "message": message, "color": color}
 
 
 def table(rows: list[tuple[str, tuple[int, ...]]]) -> list[str]:
@@ -175,6 +185,7 @@ def main() -> int:
     parser.add_argument("out", type=Path, help="rescan.sh's output directory")
     parser.add_argument("--readme", type=Path, default=Path("README.md"))
     parser.add_argument("--status", type=Path, default=Path("docs/security-status.md"))
+    parser.add_argument("--badge", type=Path, default=Path("docs/security-status.json"))
     parser.add_argument("--issues", type=Path)
     args = parser.parse_args()
     manifest = json.loads((args.out / "manifest.json").read_text())
@@ -184,6 +195,7 @@ def main() -> int:
     args.readme.write_text(replace_block(text, TAGS, tag_table(manifest, releases)))
     args.status.parent.mkdir(parents=True, exist_ok=True)
     args.status.write_text(status + "\n")
+    args.badge.write_text(json.dumps(badge(manifest, args.out / "scans"), indent=2) + "\n")
     if args.issues:
         args.issues.write_text(json.dumps(issues, indent=2) + "\n")
     return 0
