@@ -1,5 +1,10 @@
 # wolfi-images
 
+[![Vulnerabilities](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Jaturu/wolfi-images/main/docs/security-status.json)](docs/security-status.md)
+[![Rescanned](https://img.shields.io/github/last-commit/Jaturu/wolfi-images/main?path=docs%2Fsecurity-status.md&label=rescanned)](docs/security-status.md)
+[![Signed](https://img.shields.io/badge/signed-cosign%20keyless-blue)](#verify-an-image)
+[![Base](https://img.shields.io/badge/base-Wolfi%2C%20no%20shell-blue)](#images)
+
 Minimal container images on [Wolfi](https://wolfi.dev), assembled with
 [apko](https://github.com/chainguard-dev/apko), and a Helm chart for `mongod`. MongoDB comes from
 the apks built from source in [mongodb-wolfi](https://github.com/Jaturu/mongodb-wolfi), which also

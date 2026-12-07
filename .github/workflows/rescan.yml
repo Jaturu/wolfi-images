@@ -1,7 +1,7 @@
 name: rescan
 
 # Images are never rebuilt on a schedule. This rescans the newest ones and their comparison
-# images, updates the README tables and docs/security-status.md through a pull request it merges
+# images, updates the README tables, the badge and the status page through a pull request it merges
 # itself, and keeps one issue open per fixable High or Critical CVE. Never fails on a finding.
 on:
   schedule:
@@ -52,7 +52,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          files=(README.md docs/security-status.md)
+          files=(README.md docs/security-status.md docs/security-status.json)
           if [ -z "$(git status --porcelain -- "${files[@]}")" ]; then
             echo "No change since the last rescan."
             exit 0
