@@ -1,6 +1,6 @@
 # Security status
 
-Grype re-scanned the newest images on 2026-12-07, linux/amd64. rescan.yml rewrites this page daily. A fixable High or Critical finding opens an issue that closes once a re-scan no longer finds it.
+Grype re-scanned the newest images on 2026-12-08, linux/amd64. rescan.yml rewrites this page daily. A fixable High or Critical finding opens an issue that closes once a re-scan no longer finds it.
 
 ## mongod:8.0
 
