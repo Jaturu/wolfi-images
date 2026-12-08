@@ -54,7 +54,9 @@ read.
 ## Security
 
 A daily rescan checks the newest image of each folder against current vulnerability data. mongod
-and mongosh are matched through their package SBOMs from mongodb-wolfi. Each table compares one of
+is matched by its MongoDB version through its package SBOM from mongodb-wolfi. The counts do not
+cover the libraries compiled into mongod or the npm modules bundled into mongosh.
+[mongodb-wolfi](https://github.com/Jaturu/mongodb-wolfi#security) lists mongod's. Each table compares one of
 our images with stock images that could take its place. A fixable High or Critical finding in our
 images opens an issue. `./rescan.sh out && ./rescan.py out` runs the same rescan locally
 and needs Docker and a signed in gh.
