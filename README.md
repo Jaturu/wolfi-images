@@ -67,14 +67,14 @@ and needs Docker and a signed in gh.
 | Image | Critical | High | Medium | Low |
 |---|---|---|---|---|
 | **`ghcr.io/jaturu/mongod:8.0`** | **0** | **0** | **0** | **0** |
-| `docker.io/library/mongo:8.0` | 0 | 3 | 51 | 5 |
+| `docker.io/library/mongo:8.0` | 0 | 3 | 47 | 5 |
 
 ### mongod:9.0
 
 | Image | Critical | High | Medium | Low |
 |---|---|---|---|---|
 | **`ghcr.io/jaturu/mongod:9.0`** | **0** | **0** | **0** | **0** |
-| `docker.io/library/mongo:9.0` | 0 | 3 | 70 | 4 |
+| `docker.io/library/mongo:9.0` | 0 | 3 | 61 | 4 |
 
 ### mongosh:2.14
 
@@ -101,7 +101,7 @@ and needs Docker and a signed in gh.
 | `cgr.dev/chainguard/jre:latest (newest Java, not 21)` | 0 | 0 | 3 | 0 |
 | `docker.io/library/ubuntu:24.04 + openjdk-21-jre-headless` | 0 | 0 | 37 | 6 |
 | `docker.io/library/debian:12-slim + Temurin 21 JRE` | 1 | 34 | 67 | 11 |
-| `docker.io/library/mongo:8.0` | 0 | 3 | 51 | 5 |
+| `docker.io/library/mongo:8.0` | 0 | 3 | 47 | 5 |
 
 ### java21-mongod-9.0:latest
 
@@ -112,9 +112,9 @@ and needs Docker and a signed in gh.
 | `cgr.dev/chainguard/jre:latest (newest Java, not 21)` | 0 | 0 | 3 | 0 |
 | `docker.io/library/ubuntu:24.04 + openjdk-21-jre-headless` | 0 | 0 | 37 | 6 |
 | `docker.io/library/debian:12-slim + Temurin 21 JRE` | 1 | 34 | 67 | 11 |
-| `docker.io/library/mongo:9.0` | 0 | 3 | 70 | 4 |
+| `docker.io/library/mongo:9.0` | 0 | 3 | 61 | 4 |
 
-Known vulnerabilities for linux/amd64 found by Grype on 2026-12-08. Each CVE counts once. The first row is the image from this repository and the other rows are stock images that could stand in for it. Re-scanned daily. [Full findings](docs/security-status.md).
+Known vulnerabilities for linux/amd64 found by Grype on 2026-12-09. Each CVE counts once. The first row is the image from this repository and the other rows are stock images that could stand in for it. Re-scanned daily. [Full findings](docs/security-status.md).
 <!-- security-table:end -->
 
 Each build is a release in this repository with the image digests and a lock file listing every
