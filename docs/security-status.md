@@ -8,8 +8,8 @@ No known vulnerabilities.
 
 Not affected according to mongodb-wolfi's VEX, not counted:
 
-- CVE-2017-2665 in mongod-8.0 8.0.38-r0
-- CVE-2014-8180 in mongod-8.0 8.0.38-r0
+- CVE-2017-2665 in mongod-8.0 8.0.40-r0
+- CVE-2014-8180 in mongod-8.0 8.0.40-r0
 
 ## mongod:9.0
 
@@ -57,8 +57,8 @@ No known vulnerabilities.
 
 Not affected according to mongodb-wolfi's VEX, not counted:
 
-- CVE-2017-2665 in mongod-8.0 8.0.38-r0
-- CVE-2014-8180 in mongod-8.0 8.0.38-r0
+- CVE-2017-2665 in mongod-8.0 8.0.40-r0
+- CVE-2014-8180 in mongod-8.0 8.0.40-r0
 
 ## java21-mongod-9.0:latest
 
