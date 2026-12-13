@@ -1,6 +1,6 @@
 # Security status
 
-Grype re-scanned the newest images on 2026-12-12, linux/amd64. rescan.yml rewrites this page daily. A fixable High or Critical finding opens an issue that closes once a re-scan no longer finds it.
+Grype re-scanned the newest images on 2026-12-13, linux/amd64. rescan.yml rewrites this page daily. A fixable High or Critical finding opens an issue that closes once a re-scan no longer finds it.
 
 ## mongod:8.0
 
@@ -40,12 +40,26 @@ Not affected according to mongodb-wolfi's VEX, not counted:
 | CVE-2026-144277 | Medium | nodejs-24 24.22.3-r2 | 24.24.0-r0 |
 | CVE-2026-144283 | Medium | nodejs-24 24.22.3-r2 | 24.24.0-r0 |
 | CVE-2026-123873 | Low | nodejs-24 24.22.3-r2 | 24.24.0-r0 |
+| GHSA-24gr-q5gw-wc82 | Unknown | nodejs-24 24.22.3-r2 | 24.24.0-r0 |
+| GHSA-2vp3-pp86-9qww | Unknown | nodejs-24 24.22.3-r2 | 24.24.0-r0 |
+| GHSA-3479-wg9c-498m | Unknown | nodejs-24 24.22.3-r2 | 24.24.0-r0 |
+| GHSA-58ww-26mh-px25 | Unknown | nodejs-24 24.22.3-r2 | 24.24.0-r0 |
+| GHSA-6jgv-42mc-h5qq | Unknown | nodejs-24 24.22.3-r2 | 24.24.0-r0 |
+| GHSA-89p5-9vjw-6269 | Unknown | nodejs-24 24.22.3-r2 | 24.24.0-r0 |
+| GHSA-c2mc-f69h-26h2 | Unknown | nodejs-24 24.22.3-r2 | 24.24.0-r0 |
+| GHSA-jj97-2fhq-h3wv | Unknown | nodejs-24 24.22.3-r2 | 24.24.0-r0 |
+| GHSA-mvm9-crjf-84fh | Unknown | nodejs-24 24.22.3-r2 | 24.24.0-r0 |
+| GHSA-prx2-6hv7-385f | Unknown | nodejs-24 24.22.3-r2 | 24.24.0-r0 |
+| GHSA-qxfg-8x37-gh54 | Unknown | nodejs-24 24.22.3-r2 | 24.24.0-r0 |
+| GHSA-r4mx-ww4m-rpjq | Unknown | nodejs-24 24.22.3-r2 | 24.24.0-r0 |
+| GHSA-r88r-hhvc-ff4q | Unknown | nodejs-24 24.22.3-r2 | 24.24.0-r0 |
+| GHSA-rgf9-prhm-37v7 | Unknown | nodejs-24 24.22.3-r2 | 24.24.0-r0 |
+| GHSA-vh47-9q8p-682x | Unknown | nodejs-24 24.22.3-r2 | 24.24.0-r0 |
+| GHSA-xx32-5xrf-97hj | Unknown | nodejs-24 24.22.3-r2 | 24.24.0-r0 |
 | GO-2026-7037 | Unknown | stdlib go1.27.4 | 1.26.12, 1.27.5 |
 | GO-2026-7038 | Unknown | stdlib go1.27.4 | 1.27.5 |
 | GO-2026-7039 | Unknown | stdlib go1.27.4 | 1.26.12, 1.27.5 |
 | GO-2026-7049 | Unknown | stdlib go1.27.4 | 1.26.12, 1.27.5 |
-| GO-2026-7051 | Unknown | golang.org/x/net v0.61.0, stdlib go1.27.4 | 0.64.0 |
-| GO-2026-7052 | Unknown | stdlib go1.27.4 | 1.27.5 |
 
 ## java21-jre-headless:latest
 
