@@ -90,7 +90,7 @@ and needs Docker and a signed in gh.
 | `docker.io/library/eclipse-temurin:21-jre` | 0 | 1 | 90 | 5 |
 | `cgr.dev/chainguard/jre:latest (newest Java, not 21)` | 0 | 0 | 3 | 0 |
 | `docker.io/library/ubuntu:24.04 + openjdk-21-jre-headless` | 0 | 1 | 42 | 6 |
-| `docker.io/library/debian:12-slim + Temurin 21 JRE` | 1 | 38 | 67 | 12 |
+| `docker.io/library/debian:12-slim + Temurin 21 JRE` | 1 | 38 | 67 | 13 |
 
 ### java21-mongod-8.0:latest
 
@@ -100,7 +100,7 @@ and needs Docker and a signed in gh.
 | `docker.io/library/eclipse-temurin:21-jre` | 0 | 1 | 90 | 5 |
 | `cgr.dev/chainguard/jre:latest (newest Java, not 21)` | 0 | 0 | 3 | 0 |
 | `docker.io/library/ubuntu:24.04 + openjdk-21-jre-headless` | 0 | 1 | 42 | 6 |
-| `docker.io/library/debian:12-slim + Temurin 21 JRE` | 1 | 38 | 67 | 12 |
+| `docker.io/library/debian:12-slim + Temurin 21 JRE` | 1 | 38 | 67 | 13 |
 | `docker.io/library/mongo:8.0` | 0 | 4 | 69 | 5 |
 
 ### java21-mongod-9.0:latest
@@ -111,7 +111,7 @@ and needs Docker and a signed in gh.
 | `docker.io/library/eclipse-temurin:21-jre` | 0 | 1 | 90 | 5 |
 | `cgr.dev/chainguard/jre:latest (newest Java, not 21)` | 0 | 0 | 3 | 0 |
 | `docker.io/library/ubuntu:24.04 + openjdk-21-jre-headless` | 0 | 1 | 42 | 6 |
-| `docker.io/library/debian:12-slim + Temurin 21 JRE` | 1 | 38 | 67 | 12 |
+| `docker.io/library/debian:12-slim + Temurin 21 JRE` | 1 | 38 | 67 | 13 |
 | `docker.io/library/mongo:9.0` | 0 | 4 | 82 | 4 |
 
 Known vulnerabilities for linux/amd64 found by Grype on 2026-12-13. Each CVE counts once. The first row is the image from this repository and the other rows are stock images that could stand in for it. Re-scanned daily. [Full findings](docs/security-status.md).
