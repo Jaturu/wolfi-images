@@ -67,52 +67,52 @@ and needs Docker and a signed in gh.
 | Image | Critical | High | Medium | Low |
 |---|---|---|---|---|
 | **`ghcr.io/jaturu/mongod:8.0`** | **0** | **0** | **0** | **0** |
-| `docker.io/library/mongo:8.0` | 0 | 3 | 42 | 5 |
+| `docker.io/library/mongo:8.0` | 0 | 7 | 43 | 6 |
 
 ### mongod:9.0
 
 | Image | Critical | High | Medium | Low |
 |---|---|---|---|---|
 | **`ghcr.io/jaturu/mongod:9.0`** | **0** | **0** | **0** | **0** |
-| `docker.io/library/mongo:9.0` | 0 | 4 | 74 | 4 |
+| `docker.io/library/mongo:9.0` | 0 | 8 | 75 | 5 |
 
 ### mongosh:2.14
 
 | Image | Critical | High | Medium | Low |
 |---|---|---|---|---|
-| **`ghcr.io/jaturu/mongosh:2.14`** | **0** | **4** | **11** | **1** |
+| **`ghcr.io/jaturu/mongosh:2.14`** | **0** | **6** | **11** | **2** |
 
 ### java21-jre-headless:latest
 
 | Image | Critical | High | Medium | Low |
 |---|---|---|---|---|
 | **`ghcr.io/jaturu/java21-jre-headless:latest`** | **0** | **0** | **0** | **0** |
-| `docker.io/library/eclipse-temurin:21-jre` | 0 | 1 | 82 | 5 |
+| `docker.io/library/eclipse-temurin:21-jre` | 0 | 5 | 83 | 6 |
 | `cgr.dev/chainguard/jre:latest (newest Java, not 21)` | 0 | 0 | 3 | 0 |
-| `docker.io/library/ubuntu:24.04 + openjdk-21-jre-headless` | 0 | 0 | 31 | 6 |
-| `docker.io/library/debian:12-slim + Temurin 21 JRE` | 1 | 38 | 67 | 13 |
+| `docker.io/library/ubuntu:24.04 + openjdk-21-jre-headless` | 0 | 0 | 32 | 6 |
+| `docker.io/library/debian:12-slim + Temurin 21 JRE` | 1 | 39 | 67 | 13 |
 
 ### java21-mongod-8.0:latest
 
 | Image | Critical | High | Medium | Low |
 |---|---|---|---|---|
 | **`ghcr.io/jaturu/java21-mongod-8.0:latest`** | **0** | **0** | **0** | **0** |
-| `docker.io/library/eclipse-temurin:21-jre` | 0 | 1 | 82 | 5 |
+| `docker.io/library/eclipse-temurin:21-jre` | 0 | 5 | 83 | 6 |
 | `cgr.dev/chainguard/jre:latest (newest Java, not 21)` | 0 | 0 | 3 | 0 |
-| `docker.io/library/ubuntu:24.04 + openjdk-21-jre-headless` | 0 | 0 | 31 | 6 |
-| `docker.io/library/debian:12-slim + Temurin 21 JRE` | 1 | 38 | 67 | 13 |
-| `docker.io/library/mongo:8.0` | 0 | 3 | 42 | 5 |
+| `docker.io/library/ubuntu:24.04 + openjdk-21-jre-headless` | 0 | 0 | 32 | 6 |
+| `docker.io/library/debian:12-slim + Temurin 21 JRE` | 1 | 39 | 67 | 13 |
+| `docker.io/library/mongo:8.0` | 0 | 7 | 43 | 6 |
 
 ### java21-mongod-9.0:latest
 
 | Image | Critical | High | Medium | Low |
 |---|---|---|---|---|
 | **`ghcr.io/jaturu/java21-mongod-9.0:latest`** | **0** | **0** | **0** | **0** |
-| `docker.io/library/eclipse-temurin:21-jre` | 0 | 1 | 82 | 5 |
+| `docker.io/library/eclipse-temurin:21-jre` | 0 | 5 | 83 | 6 |
 | `cgr.dev/chainguard/jre:latest (newest Java, not 21)` | 0 | 0 | 3 | 0 |
-| `docker.io/library/ubuntu:24.04 + openjdk-21-jre-headless` | 0 | 0 | 31 | 6 |
-| `docker.io/library/debian:12-slim + Temurin 21 JRE` | 1 | 38 | 67 | 13 |
-| `docker.io/library/mongo:9.0` | 0 | 4 | 74 | 4 |
+| `docker.io/library/ubuntu:24.04 + openjdk-21-jre-headless` | 0 | 0 | 32 | 6 |
+| `docker.io/library/debian:12-slim + Temurin 21 JRE` | 1 | 39 | 67 | 13 |
+| `docker.io/library/mongo:9.0` | 0 | 8 | 75 | 5 |
 
 Known vulnerabilities for linux/amd64 found by Grype on 2026-12-16. Each CVE counts once. The first row is the image from this repository and the other rows are stock images that could stand in for it. Re-scanned daily. [Full findings](docs/security-status.md).
 <!-- security-table:end -->
