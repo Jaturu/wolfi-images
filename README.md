@@ -25,7 +25,7 @@ The rescan keeps this list of tags current:
 <!-- image-tags:start -->
 | Image | Moving tags | Newest fixed tag |
 |---|---|---|
-| [`ghcr.io/jaturu/mongod`](images/mongod) | `8.0`, `8.0.40-r0` | `8.0.40-r0-20261212` |
+| [`ghcr.io/jaturu/mongod`](images/mongod) | `8.0`, `8.0.40-r0` | `8.0.40-r0-20261217` |
 | [`ghcr.io/jaturu/mongod`](images/mongod) | `9.0`, `9.0.8-r0` | `9.0.8-r0-20261206` |
 | [`ghcr.io/jaturu/mongosh`](images/mongosh) | `2.14`, `2.14.3-r0` | `2.14.3-r0-20261206` |
 | [`ghcr.io/jaturu/java21-jre-headless`](images/java21-jre-headless) | `latest`, `21.0.13.1-r2` | `21.0.13.1-r2-20261206` |
