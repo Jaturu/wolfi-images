@@ -1,9 +1,9 @@
 name: images
 
 # Builds the images under images/, smoke tests them on both architectures, then pushes them with
-# a dated tag that never moves plus moving tags. Runs when a package has a new version with no
-# image yet (checked daily, see plan.sh), when an image's folder changes, or by hand for an
-# exception rebuild. Chart changes never start it.
+# a dated tag that never moves plus moving tags. Checked daily: runs when a package has a new
+# version with no image yet, or when an image's packages are behind (see plan.sh and behind.py).
+# Also runs when an image's folder changes, or by hand. Chart changes never start it.
 on:
   schedule:
     - cron: "41 5 * * *"
@@ -41,6 +41,7 @@ jobs:
     permissions:
       contents: read
       packages: read
+      issues: read
     outputs:
       builds: ${{ steps.plan.outputs.builds }}
     steps:
@@ -54,6 +55,8 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ github.token }}
+
+      - run: python3 -m unittest discover -s tests -q
 
       - id: plan
         env:

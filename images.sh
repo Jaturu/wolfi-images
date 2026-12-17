@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Builds one image from images/<name>/ with apko from the published apk repository.
 # Usage: ./images.sh <name> <version> test                   build both variants for this host and smoke test them
+#        ./images.sh <name> <version> lock                   only resolve the package versions, into work-images/
 #        ./images.sh <name> <version> publish <image> <tag>...  push both variants, -dev adds its suffix
 # <version> is the image's package version. Its first two parts are the line, mongod-9.0 for 9.0.8-r0.
 # JAVA_VERSION pins openjdk-21-jre-headless in the images that combine Java with another package.
@@ -10,7 +11,7 @@ set -euo pipefail
 APKO=cgr.dev/chainguard/apko@sha256:627d5cb31ef831748e2ae3528a0d7760276f823a6efc4f31b3a4cb87223fee73
 VARIANTS=("" "-dev")
 
-[ $# -ge 3 ] || { echo "usage: $0 <name> <version> test|publish [<image> <tag>...]" >&2; exit 2; }
+[ $# -ge 3 ] || { echo "usage: $0 <name> <version> test|lock|publish [<image> <tag>...]" >&2; exit 2; }
 NAME="$1" version="$2" mode="$3"; shift 3
 line="$(echo "$version" | cut -d. -f1,2)"
 cd "$(dirname "$0")"
@@ -34,6 +35,7 @@ for v in "${VARIANTS[@]}"; do
 done
 
 case "$mode" in
+lock) ;;
 test)
     # Defines smoke <image>, the image's own test.
     # shellcheck source=/dev/null
