@@ -28,8 +28,6 @@ Not affected according to mongodb-wolfi's VEX, not counted:
 | CVE-2026-143942 | High | nodejs-24 24.22.3-r2 | 24.24.0-r0 |
 | CVE-2026-143943 | High | nodejs-24 24.22.3-r2 | 24.24.0-r0 |
 | CVE-2026-143948 | High | nodejs-24 24.22.3-r2 | 24.24.0-r0 |
-| GO-2026-7037 | High | stdlib go1.27.4 | 1.26.12, 1.27.5 |
-| GO-2026-7038 | High | stdlib go1.27.4 | 1.27.5 |
 | CVE-2026-143884 | Medium | nodejs-24 24.22.3-r2 | 24.24.0-r0 |
 | CVE-2026-143936 | Medium | nodejs-24 24.22.3-r2 | 24.24.0-r0 |
 | CVE-2026-143937 | Medium | nodejs-24 24.22.3-r2 | 24.24.0-r0 |
@@ -42,7 +40,6 @@ Not affected according to mongodb-wolfi's VEX, not counted:
 | CVE-2026-144277 | Medium | nodejs-24 24.22.3-r2 | 24.24.0-r0 |
 | CVE-2026-144283 | Medium | nodejs-24 24.22.3-r2 | 24.24.0-r0 |
 | CVE-2026-123873 | Low | nodejs-24 24.22.3-r2 | 24.24.0-r0 |
-| GO-2026-7049 | Low | stdlib go1.27.4 | 1.26.12, 1.27.5 |
 | GHSA-24gr-q5gw-wc82 | Unknown | nodejs-24 24.22.3-r2 | 24.24.0-r0 |
 | GHSA-2vp3-pp86-9qww | Unknown | nodejs-24 24.22.3-r2 | 24.24.0-r0 |
 | GHSA-3479-wg9c-498m | Unknown | nodejs-24 24.22.3-r2 | 24.24.0-r0 |
@@ -59,7 +56,6 @@ Not affected according to mongodb-wolfi's VEX, not counted:
 | GHSA-rgf9-prhm-37v7 | Unknown | nodejs-24 24.22.3-r2 | 24.24.0-r0 |
 | GHSA-vh47-9q8p-682x | Unknown | nodejs-24 24.22.3-r2 | 24.24.0-r0 |
 | GHSA-xx32-5xrf-97hj | Unknown | nodejs-24 24.22.3-r2 | 24.24.0-r0 |
-| GO-2026-7039 | Unknown | stdlib go1.27.4 | 1.26.12, 1.27.5 |
 
 ## java21-jre-headless:latest
 
