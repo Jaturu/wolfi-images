@@ -28,7 +28,7 @@ The rescan keeps this list of tags current:
 | [`ghcr.io/jaturu/mongod`](images/mongod) | `8.0`, `8.0.40-r0` | `8.0.40-r0-20261217` |
 | [`ghcr.io/jaturu/mongod`](images/mongod) | `9.0`, `9.0.8-r0` | `9.0.8-r0-20261206` |
 | [`ghcr.io/jaturu/mongosh`](images/mongosh) | `2.14`, `2.14.3-r0` | `2.14.3-r0-20261206` |
-| [`ghcr.io/jaturu/java21-jre-headless`](images/java21-jre-headless) | `latest`, `21.0.13.1-r2` | `21.0.13.1-r2-20261206` |
+| [`ghcr.io/jaturu/java21-jre-headless`](images/java21-jre-headless) | `latest`, `21.0.13.1-r2` | `21.0.13.1-r2-20261217` |
 | [`ghcr.io/jaturu/java21-mongod-8.0`](images/java21-mongod) | `latest`, `21.0.13.1-r2-8.0.40-r0` | `21.0.13.1-r2-8.0.40-r0-20261212` |
 | [`ghcr.io/jaturu/java21-mongod-9.0`](images/java21-mongod) | `latest`, `21.0.13.1-r2-9.0.8-r0` | `21.0.13.1-r2-9.0.8-r0-20261206` |
 <!-- image-tags:end -->
@@ -80,7 +80,7 @@ and needs Docker and a signed in gh.
 
 | Image | Critical | High | Medium | Low |
 |---|---|---|---|---|
-| **`ghcr.io/jaturu/mongosh:2.14`** | **0** | **6** | **11** | **2** |
+| **`ghcr.io/jaturu/mongosh:2.14`** | **0** | **4** | **11** | **1** |
 
 ### java21-jre-headless:latest
 
