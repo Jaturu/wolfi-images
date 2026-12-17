@@ -27,9 +27,9 @@ The rescan keeps this list of tags current:
 |---|---|---|
 | [`ghcr.io/jaturu/mongod`](images/mongod) | `8.0`, `8.0.40-r0` | `8.0.40-r0-20261217` |
 | [`ghcr.io/jaturu/mongod`](images/mongod) | `9.0`, `9.0.8-r0` | `9.0.8-r0-20261206` |
-| [`ghcr.io/jaturu/mongosh`](images/mongosh) | `2.14`, `2.14.3-r0` | `2.14.3-r0-20261206` |
+| [`ghcr.io/jaturu/mongosh`](images/mongosh) | `2.14`, `2.14.4-r0` | `2.14.4-r0-20261217` |
 | [`ghcr.io/jaturu/java21-jre-headless`](images/java21-jre-headless) | `latest`, `21.0.13.1-r2` | `21.0.13.1-r2-20261217` |
-| [`ghcr.io/jaturu/java21-mongod-8.0`](images/java21-mongod) | `latest`, `21.0.13.1-r2-8.0.40-r0` | `21.0.13.1-r2-8.0.40-r0-20261212` |
+| [`ghcr.io/jaturu/java21-mongod-8.0`](images/java21-mongod) | `latest`, `21.0.13.1-r2-8.0.40-r0` | `21.0.13.1-r2-8.0.40-r0-20261217` |
 | [`ghcr.io/jaturu/java21-mongod-9.0`](images/java21-mongod) | `latest`, `21.0.13.1-r2-9.0.8-r0` | `21.0.13.1-r2-9.0.8-r0-20261206` |
 <!-- image-tags:end -->
 
@@ -66,53 +66,53 @@ and needs Docker and a signed in gh.
 
 | Image | Critical | High | Medium | Low |
 |---|---|---|---|---|
-| **`ghcr.io/jaturu/mongod:8.0`** | **0** | **0** | **0** | **0** |
-| `docker.io/library/mongo:8.0` | 0 | 7 | 43 | 6 |
+| **`ghcr.io/jaturu/mongod:8.0`** | **0** | **3** | **0** | **1** |
+| `docker.io/library/mongo:8.0` | 0 | 8 | 58 | 6 |
 
 ### mongod:9.0
 
 | Image | Critical | High | Medium | Low |
 |---|---|---|---|---|
-| **`ghcr.io/jaturu/mongod:9.0`** | **0** | **0** | **0** | **0** |
-| `docker.io/library/mongo:9.0` | 0 | 8 | 75 | 5 |
+| **`ghcr.io/jaturu/mongod:9.0`** | **0** | **3** | **0** | **1** |
+| `docker.io/library/mongo:9.0` | 0 | 9 | 89 | 5 |
 
 ### mongosh:2.14
 
 | Image | Critical | High | Medium | Low |
 |---|---|---|---|---|
-| **`ghcr.io/jaturu/mongosh:2.14`** | **0** | **4** | **11** | **1** |
+| **`ghcr.io/jaturu/mongosh:2.14`** | **0** | **7** | **11** | **2** |
 
 ### java21-jre-headless:latest
 
 | Image | Critical | High | Medium | Low |
 |---|---|---|---|---|
-| **`ghcr.io/jaturu/java21-jre-headless:latest`** | **0** | **0** | **0** | **0** |
-| `docker.io/library/eclipse-temurin:21-jre` | 0 | 5 | 83 | 6 |
-| `cgr.dev/chainguard/jre:latest (newest Java, not 21)` | 0 | 0 | 3 | 0 |
-| `docker.io/library/ubuntu:24.04 + openjdk-21-jre-headless` | 0 | 0 | 32 | 6 |
-| `docker.io/library/debian:12-slim + Temurin 21 JRE` | 1 | 39 | 67 | 13 |
+| `ghcr.io/jaturu/java21-jre-headless:latest` | 0 | 3 | 0 | 1 |
+| `docker.io/library/eclipse-temurin:21-jre` | 0 | 6 | 97 | 6 |
+| `cgr.dev/chainguard/jre:latest (newest Java, not 21)` | 0 | 3 | 3 | 1 |
+| **`docker.io/library/ubuntu:24.04 + openjdk-21-jre-headless`** | **0** | **1** | **38** | **6** |
+| `docker.io/library/debian:12-slim + Temurin 21 JRE` | 3 | 39 | 71 | 13 |
 
 ### java21-mongod-8.0:latest
 
 | Image | Critical | High | Medium | Low |
 |---|---|---|---|---|
-| **`ghcr.io/jaturu/java21-mongod-8.0:latest`** | **0** | **0** | **0** | **0** |
-| `docker.io/library/eclipse-temurin:21-jre` | 0 | 5 | 83 | 6 |
-| `cgr.dev/chainguard/jre:latest (newest Java, not 21)` | 0 | 0 | 3 | 0 |
-| `docker.io/library/ubuntu:24.04 + openjdk-21-jre-headless` | 0 | 0 | 32 | 6 |
-| `docker.io/library/debian:12-slim + Temurin 21 JRE` | 1 | 39 | 67 | 13 |
-| `docker.io/library/mongo:8.0` | 0 | 7 | 43 | 6 |
+| `ghcr.io/jaturu/java21-mongod-8.0:latest` | 0 | 3 | 0 | 1 |
+| `docker.io/library/eclipse-temurin:21-jre` | 0 | 6 | 97 | 6 |
+| `cgr.dev/chainguard/jre:latest (newest Java, not 21)` | 0 | 3 | 3 | 1 |
+| **`docker.io/library/ubuntu:24.04 + openjdk-21-jre-headless`** | **0** | **1** | **38** | **6** |
+| `docker.io/library/debian:12-slim + Temurin 21 JRE` | 3 | 39 | 71 | 13 |
+| `docker.io/library/mongo:8.0` | 0 | 8 | 58 | 6 |
 
 ### java21-mongod-9.0:latest
 
 | Image | Critical | High | Medium | Low |
 |---|---|---|---|---|
-| **`ghcr.io/jaturu/java21-mongod-9.0:latest`** | **0** | **0** | **0** | **0** |
-| `docker.io/library/eclipse-temurin:21-jre` | 0 | 5 | 83 | 6 |
-| `cgr.dev/chainguard/jre:latest (newest Java, not 21)` | 0 | 0 | 3 | 0 |
-| `docker.io/library/ubuntu:24.04 + openjdk-21-jre-headless` | 0 | 0 | 32 | 6 |
-| `docker.io/library/debian:12-slim + Temurin 21 JRE` | 1 | 39 | 67 | 13 |
-| `docker.io/library/mongo:9.0` | 0 | 8 | 75 | 5 |
+| `ghcr.io/jaturu/java21-mongod-9.0:latest` | 0 | 3 | 0 | 1 |
+| `docker.io/library/eclipse-temurin:21-jre` | 0 | 6 | 97 | 6 |
+| `cgr.dev/chainguard/jre:latest (newest Java, not 21)` | 0 | 3 | 3 | 1 |
+| **`docker.io/library/ubuntu:24.04 + openjdk-21-jre-headless`** | **0** | **1** | **38** | **6** |
+| `docker.io/library/debian:12-slim + Temurin 21 JRE` | 3 | 39 | 71 | 13 |
+| `docker.io/library/mongo:9.0` | 0 | 9 | 89 | 5 |
 
 Known vulnerabilities for linux/amd64 found by Grype on 2026-12-17. Each CVE counts once. The first row is the image from this repository and the other rows are stock images that could stand in for it. Re-scanned daily. [Full findings](docs/security-status.md).
 <!-- security-table:end -->
