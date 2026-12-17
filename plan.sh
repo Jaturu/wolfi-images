@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Prints the JSON list of images to build, one entry per image and version.
-# EVENT is schedule, push or workflow_dispatch. A schedule builds only versions with no image yet,
+# EVENT is schedule, push or workflow_dispatch. A schedule builds versions with no image yet
+# and images whose packages are behind (see behind.py),
 # a push only the folders whose image files it changed (BEFORE..SHA), a dispatch IMAGE (all or a
 # folder) at VERSION. references.txt only feeds the rescan.
 set -euo pipefail
@@ -47,12 +48,31 @@ java="$java_wolfi"
 if [ "$EVENT" = schedule ] && [ -n "$java_published" ] && [ "${java_published%-r*}" = "${java_wolfi%-r*}" ]; then
     java="$java_published"
 fi
+
+tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
+releases="$(gh api "repos/$REPO/releases?per_page=100" --jq '.[]|select(.draft|not)|.tag_name')"
+gh api "repos/$REPO/issues?labels=vulnerability&state=open&per_page=100" > "$tmp/issues.json"
+exists() { docker manifest inspect "$REGISTRY/$1" >/dev/null 2>&1; }
+
+# Whether the published image:tag is due for a rebuild at this version and Java.
+due() {  # name image tag release line version java
+    local name="$1" image="$2" tag="$3" release="$4" line="$5" fixed v pairs=()
+    [ "$EVENT" = schedule ] && exists "$image:$tag" || return 1
+    fixed="$(echo "$releases" | awk -v p="$release$tag-" 'index($0, p) == 1 {print substr($0, length(p) + 1); exit}')"
+    [ -n "$fixed" ] || { log "$image $tag: no release to compare with"; return 1; }
+    rm -rf "$tmp/locks"
+    gh release download "$release$tag-$fixed" --repo "$REPO" --pattern '*.lock.json' --dir "$tmp/locks" || return 1
+    JAVA_VERSION="$7" ./images.sh "$name" "$6" lock >&2 || { log "$image: packages do not resolve"; return 1; }
+    for v in "" -dev; do pairs+=("$tmp/locks/$image-$tag-$fixed$v.lock.json:work-images/$name$v.lock.json"); done
+    python3 behind.py "$fixed" "$tmp/issues.json" "$image:$line" "${pairs[@]}"
+}
+
 log "java: Wolfi $java_wolfi, published ${java_published:-none}, building with $java"
 
 builds="[]"
 add() {  # name image version java tag release latest moving...
     local name="$1" image="$2" version="$3" jv="$4" tag="$5" release="$6" latest="$7"; shift 7
-    if [ "$EVENT" = schedule ] && docker manifest inspect "$REGISTRY/$image:$tag" >/dev/null 2>&1; then
+    if [ "$EVENT" = schedule ] && [ -z "$rebuild" ] && exists "$image:$tag"; then
         log "$image $tag: image exists"; return
     fi
     log "$image $tag: build"
@@ -62,25 +82,32 @@ add() {  # name image version java tag release latest moving...
 }
 
 for name in $wanted; do
+    rebuild=""
     [ -f "images/$name/apko.yaml" ] || { log "unknown image: $name"; exit 2; }
     case "$name" in
     mongod)
         for v in ${VERSION:-$mongods}; do
             line="$(echo "$v" | cut -d. -f1,2)" latest=false
             [ "$line" = "$newest_line" ] && latest=true
+            rebuild=""; due mongod mongod "$v" "" "$line" "$v" "" && rebuild=yes
             add mongod mongod "$v" "" "$v" "" "$latest" "$v" "$line"
         done ;;
     mongosh)
         for v in ${VERSION:-$mongosh}; do
-            add mongosh mongosh "$v" "" "$v" mongosh- false "$v" "$(echo "$v" | cut -d. -f1,2)"
+            line="$(echo "$v" | cut -d. -f1,2)"
+            rebuild=""; due mongosh mongosh "$v" mongosh- "$line" "$v" "" && rebuild=yes
+            add mongosh mongosh "$v" "" "$v" mongosh- false "$v" "$line"
         done ;;
     java21-jre-headless)
         v="${VERSION:-$java}"
+        if due "$name" "$name" "$v" "$name-" latest "$java_wolfi" ""; then rebuild=yes v="$java_wolfi"; fi
         add "$name" "$name" "$v" "" "$v" "$name-" false "$v" latest ;;
     java21-mongod)
         for v in ${VERSION:-$mongods}; do
-            image="$name-$(echo "$v" | cut -d. -f1,2)"
-            add "$name" "$image" "$v" "$java" "$java-$v" "$image-" false "$java-$v" latest
+            image="$name-$(echo "$v" | cut -d. -f1,2)" j="$java"
+            rebuild=""
+            if due "$name" "$image" "$j-$v" "$image-" latest "$v" "$java_wolfi"; then rebuild=yes j="$java_wolfi"; fi
+            add "$name" "$image" "$v" "$j" "$j-$v" "$image-" false "$j-$v" latest
         done ;;
     *) log "no build rule for $name"; exit 2 ;;
     esac

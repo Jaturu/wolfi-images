@@ -165,7 +165,7 @@ def issue_list(issues: dict[str, dict]) -> list[dict]:
                 "",
                 "Images: " + ", ".join(f"`{i}`" for i in sorted(set(item["images"]))) + ".",
                 "",
-                f"Fixed in {item['fix']}. An exception rebuild with the images workflow picks it up.",
+                f"Fixed in {item['fix']}. The daily images run rebuilds once Wolfi has the fix.",
                 "",
                 "This issue closes itself once a re-scan no longer finds it.",
             ]),

@@ -41,10 +41,15 @@ image's folder has how to run it. All tags are listed on the
 
 ## When images are built
 
-Images are built only when a package in them has a new version, when an image's folder here
-changes, or by hand for an exception rebuild. `plan.sh` checks once a day for new mongod and
-mongosh releases in mongodb-wolfi and new OpenJDK 21 updates in Wolfi. A new Wolfi revision of the
-same OpenJDK update does not start a build. Images are never rebuilt on a schedule.
+`plan.sh` checks once a day and builds an image when:
+
+- mongodb-wolfi has a new mongod or mongosh release, or Wolfi has a new OpenJDK 21 update.
+- Any package in the image is behind Wolfi and the image is at least a week old.
+- A newer package fixes an open High or Critical finding. This does not wait for the week. Findings
+  in Go's standard library do wait, because the scan does not name the package that holds them.
+
+An image whose packages are all current is not rebuilt. A change to an image's folder here also
+builds it, and any image can be built by hand.
 
 Every build is smoke tested on both architectures first. The mongod image takes writes and reads.
 The client image runs mongosh and a mongodump and mongorestore round trip against the published
