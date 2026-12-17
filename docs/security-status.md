@@ -4,7 +4,12 @@ Grype re-scanned the newest images on 2026-12-17, linux/amd64. rescan.yml rewrit
 
 ## mongod:8.0
 
-No known vulnerabilities.
+| CVE | Severity | Packages | Fixed in |
+|---|---|---|---|
+| CVE-2026-136270 | High | glibc-2.44 2.44-r35 | No fix yet |
+| CVE-2026-146837 | High | glibc-2.44 2.44-r35 | No fix yet |
+| CVE-2026-146838 | High | glibc-2.44 2.44-r35 | No fix yet |
+| CVE-2026-145112 | Low | glibc-2.44 2.44-r35 | No fix yet |
 
 Not affected according to mongodb-wolfi's VEX, not counted:
 
@@ -13,7 +18,12 @@ Not affected according to mongodb-wolfi's VEX, not counted:
 
 ## mongod:9.0
 
-No known vulnerabilities.
+| CVE | Severity | Packages | Fixed in |
+|---|---|---|---|
+| CVE-2026-136270 | High | glibc-2.44 2.44-r32 | No fix yet |
+| CVE-2026-146837 | High | glibc-2.44 2.44-r32 | No fix yet |
+| CVE-2026-146838 | High | glibc-2.44 2.44-r32 | No fix yet |
+| CVE-2026-145112 | Low | glibc-2.44 2.44-r32 | No fix yet |
 
 Not affected according to mongodb-wolfi's VEX, not counted:
 
@@ -24,10 +34,13 @@ Not affected according to mongodb-wolfi's VEX, not counted:
 
 | CVE | Severity | Packages | Fixed in |
 |---|---|---|---|
+| CVE-2026-136270 | High | glibc-2.44 2.44-r35 | No fix yet |
 | CVE-2026-143941 | High | nodejs-24 24.22.3-r2 | 24.24.0-r0 |
 | CVE-2026-143942 | High | nodejs-24 24.22.3-r2 | 24.24.0-r0 |
 | CVE-2026-143943 | High | nodejs-24 24.22.3-r2 | 24.24.0-r0 |
 | CVE-2026-143948 | High | nodejs-24 24.22.3-r2 | 24.24.0-r0 |
+| CVE-2026-146837 | High | glibc-2.44 2.44-r35 | No fix yet |
+| CVE-2026-146838 | High | glibc-2.44 2.44-r35 | No fix yet |
 | CVE-2026-143884 | Medium | nodejs-24 24.22.3-r2 | 24.24.0-r0 |
 | CVE-2026-143936 | Medium | nodejs-24 24.22.3-r2 | 24.24.0-r0 |
 | CVE-2026-143937 | Medium | nodejs-24 24.22.3-r2 | 24.24.0-r0 |
@@ -40,6 +53,7 @@ Not affected according to mongodb-wolfi's VEX, not counted:
 | CVE-2026-144277 | Medium | nodejs-24 24.22.3-r2 | 24.24.0-r0 |
 | CVE-2026-144283 | Medium | nodejs-24 24.22.3-r2 | 24.24.0-r0 |
 | CVE-2026-123873 | Low | nodejs-24 24.22.3-r2 | 24.24.0-r0 |
+| CVE-2026-145112 | Low | glibc-2.44 2.44-r35 | No fix yet |
 | GHSA-24gr-q5gw-wc82 | Unknown | nodejs-24 24.22.3-r2 | 24.24.0-r0 |
 | GHSA-2vp3-pp86-9qww | Unknown | nodejs-24 24.22.3-r2 | 24.24.0-r0 |
 | GHSA-3479-wg9c-498m | Unknown | nodejs-24 24.22.3-r2 | 24.24.0-r0 |
@@ -59,11 +73,21 @@ Not affected according to mongodb-wolfi's VEX, not counted:
 
 ## java21-jre-headless:latest
 
-No known vulnerabilities.
+| CVE | Severity | Packages | Fixed in |
+|---|---|---|---|
+| CVE-2026-136270 | High | glibc-2.44 2.44-r35 | No fix yet |
+| CVE-2026-146837 | High | glibc-2.44 2.44-r35 | No fix yet |
+| CVE-2026-146838 | High | glibc-2.44 2.44-r35 | No fix yet |
+| CVE-2026-145112 | Low | glibc-2.44 2.44-r35 | No fix yet |
 
 ## java21-mongod-8.0:latest
 
-No known vulnerabilities.
+| CVE | Severity | Packages | Fixed in |
+|---|---|---|---|
+| CVE-2026-136270 | High | glibc-2.44 2.44-r35 | No fix yet |
+| CVE-2026-146837 | High | glibc-2.44 2.44-r35 | No fix yet |
+| CVE-2026-146838 | High | glibc-2.44 2.44-r35 | No fix yet |
+| CVE-2026-145112 | Low | glibc-2.44 2.44-r35 | No fix yet |
 
 Not affected according to mongodb-wolfi's VEX, not counted:
 
@@ -72,7 +96,12 @@ Not affected according to mongodb-wolfi's VEX, not counted:
 
 ## java21-mongod-9.0:latest
 
-No known vulnerabilities.
+| CVE | Severity | Packages | Fixed in |
+|---|---|---|---|
+| CVE-2026-136270 | High | glibc-2.44 2.44-r32 | No fix yet |
+| CVE-2026-146837 | High | glibc-2.44 2.44-r32 | No fix yet |
+| CVE-2026-146838 | High | glibc-2.44 2.44-r32 | No fix yet |
+| CVE-2026-145112 | Low | glibc-2.44 2.44-r32 | No fix yet |
 
 Not affected according to mongodb-wolfi's VEX, not counted:
 
