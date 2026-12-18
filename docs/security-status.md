@@ -1,6 +1,6 @@
 # Security status
 
-Grype re-scanned the newest images on 2026-12-17, linux/amd64. rescan.yml rewrites this page daily. A fixable High or Critical finding opens an issue that closes once a re-scan no longer finds it.
+Grype re-scanned the newest images on 2026-12-18, linux/amd64. rescan.yml rewrites this page daily. A fixable High or Critical finding opens an issue that closes once a re-scan no longer finds it.
 
 ## mongod:8.0
 
@@ -20,10 +20,10 @@ Not affected according to mongodb-wolfi's VEX, not counted:
 
 | CVE | Severity | Packages | Fixed in |
 |---|---|---|---|
-| CVE-2026-136270 | High | glibc-2.44 2.44-r32 | No fix yet |
-| CVE-2026-146837 | High | glibc-2.44 2.44-r32 | No fix yet |
-| CVE-2026-146838 | High | glibc-2.44 2.44-r32 | No fix yet |
-| CVE-2026-145112 | Low | glibc-2.44 2.44-r32 | No fix yet |
+| CVE-2026-136270 | High | glibc-2.44 2.44-r37 | No fix yet |
+| CVE-2026-146837 | High | glibc-2.44 2.44-r37 | No fix yet |
+| CVE-2026-146838 | High | glibc-2.44 2.44-r37 | No fix yet |
+| CVE-2026-145112 | Low | glibc-2.44 2.44-r37 | No fix yet |
 
 Not affected according to mongodb-wolfi's VEX, not counted:
 
@@ -98,10 +98,10 @@ Not affected according to mongodb-wolfi's VEX, not counted:
 
 | CVE | Severity | Packages | Fixed in |
 |---|---|---|---|
-| CVE-2026-136270 | High | glibc-2.44 2.44-r32 | No fix yet |
-| CVE-2026-146837 | High | glibc-2.44 2.44-r32 | No fix yet |
-| CVE-2026-146838 | High | glibc-2.44 2.44-r32 | No fix yet |
-| CVE-2026-145112 | Low | glibc-2.44 2.44-r32 | No fix yet |
+| CVE-2026-136270 | High | glibc-2.44 2.44-r37 | No fix yet |
+| CVE-2026-146837 | High | glibc-2.44 2.44-r37 | No fix yet |
+| CVE-2026-146838 | High | glibc-2.44 2.44-r37 | No fix yet |
+| CVE-2026-145112 | Low | glibc-2.44 2.44-r37 | No fix yet |
 
 Not affected according to mongodb-wolfi's VEX, not counted:
 
