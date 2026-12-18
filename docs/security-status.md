@@ -27,8 +27,8 @@ Not affected according to mongodb-wolfi's VEX, not counted:
 
 Not affected according to mongodb-wolfi's VEX, not counted:
 
-- CVE-2017-2665 in mongod-9.0 9.0.8-r0
-- CVE-2014-8180 in mongod-9.0 9.0.8-r0
+- CVE-2017-2665 in mongod-9.0 9.0.9-r0
+- CVE-2014-8180 in mongod-9.0 9.0.9-r0
 
 ## mongosh:2.14
 
@@ -105,6 +105,6 @@ Not affected according to mongodb-wolfi's VEX, not counted:
 
 Not affected according to mongodb-wolfi's VEX, not counted:
 
-- CVE-2017-2665 in mongod-9.0 9.0.8-r0
-- CVE-2014-8180 in mongod-9.0 9.0.8-r0
+- CVE-2017-2665 in mongod-9.0 9.0.9-r0
+- CVE-2014-8180 in mongod-9.0 9.0.9-r0
 
