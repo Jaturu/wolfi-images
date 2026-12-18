@@ -26,11 +26,11 @@ The rescan keeps this list of tags current:
 | Image | Moving tags | Newest fixed tag |
 |---|---|---|
 | [`ghcr.io/jaturu/mongod`](images/mongod) | `8.0`, `8.0.40-r0` | `8.0.40-r0-20261217` |
-| [`ghcr.io/jaturu/mongod`](images/mongod) | `9.0`, `9.0.8-r0` | `9.0.8-r0-20261218` |
+| [`ghcr.io/jaturu/mongod`](images/mongod) | `9.0`, `9.0.9-r0` | `9.0.9-r0-20261218` |
 | [`ghcr.io/jaturu/mongosh`](images/mongosh) | `2.14`, `2.14.4-r0` | `2.14.4-r0-20261217` |
 | [`ghcr.io/jaturu/java21-jre-headless`](images/java21-jre-headless) | `latest`, `21.0.13.1-r2` | `21.0.13.1-r2-20261217` |
 | [`ghcr.io/jaturu/java21-mongod-8.0`](images/java21-mongod) | `latest`, `21.0.13.1-r2-8.0.40-r0` | `21.0.13.1-r2-8.0.40-r0-20261217` |
-| [`ghcr.io/jaturu/java21-mongod-9.0`](images/java21-mongod) | `latest`, `21.0.13.1-r2-9.0.8-r0` | `21.0.13.1-r2-9.0.8-r0-20261218` |
+| [`ghcr.io/jaturu/java21-mongod-9.0`](images/java21-mongod) | `latest`, `21.0.13.1-r2-9.0.9-r0` | `21.0.13.1-r2-9.0.9-r0-20261218` |
 <!-- image-tags:end -->
 
 Moving tags follow each new build. A fixed tag ends in the UTC build date and never moves. A
