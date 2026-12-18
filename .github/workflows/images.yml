@@ -3,6 +3,7 @@ name: images
 # Builds the images under images/, smoke tests them on both architectures, then pushes them with
 # a dated tag that never moves plus moving tags. Checked daily: runs when a package has a new
 # version with no image yet, or when an image's packages are behind (see plan.sh and behind.py).
+# mongodb-wolfi starts the same check after a release.
 # Also runs when an image's folder changes, or by hand. Chart changes never start it.
 on:
   schedule:
@@ -24,6 +25,10 @@ on:
         description: Package version, such as 9.0.8-r0. Empty means the newest. Needs one image.
         type: string
         default: ""
+      new_only:
+        description: Build only what the daily check would. Leave image and version alone.
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -61,9 +66,9 @@ jobs:
       - id: plan
         env:
           GH_TOKEN: ${{ github.token }}
-          EVENT: ${{ github.event_name }}
-          IMAGE: ${{ inputs.image || 'all' }}
-          VERSION: ${{ inputs.version }}
+          EVENT: ${{ inputs.new_only && 'schedule' || github.event_name }}
+          IMAGE: ${{ !inputs.new_only && inputs.image || 'all' }}
+          VERSION: ${{ !inputs.new_only && inputs.version || '' }}
           BEFORE: ${{ github.event.before }}
           SHA: ${{ github.sha }}
         run: |

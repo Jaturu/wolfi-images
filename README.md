@@ -41,7 +41,7 @@ image's folder has how to run it. All tags are listed on the
 
 ## When images are built
 
-`plan.sh` checks once a day and builds an image when:
+`plan.sh` checks once a day, and right after a mongodb-wolfi release. It builds an image when:
 
 - mongodb-wolfi has a new mongod or mongosh release, or Wolfi has a new OpenJDK 21 update.
 - Any package in the image is behind Wolfi and the image is at least a week old.
