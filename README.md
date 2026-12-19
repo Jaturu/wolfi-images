@@ -95,7 +95,7 @@ and needs Docker and a signed in gh.
 | `docker.io/library/eclipse-temurin:21-jre` | 0 | 6 | 97 | 6 |
 | `cgr.dev/chainguard/jre:latest (newest Java, not 21)` | 0 | 3 | 3 | 1 |
 | **`docker.io/library/ubuntu:24.04 + openjdk-21-jre-headless`** | **0** | **1** | **38** | **6** |
-| `docker.io/library/debian:12-slim + Temurin 21 JRE` | 3 | 39 | 71 | 13 |
+| `docker.io/library/debian:12-slim + Temurin 21 JRE` | 3 | 33 | 65 | 11 |
 
 ### java21-mongod-8.0:latest
 
@@ -105,7 +105,7 @@ and needs Docker and a signed in gh.
 | `docker.io/library/eclipse-temurin:21-jre` | 0 | 6 | 97 | 6 |
 | `cgr.dev/chainguard/jre:latest (newest Java, not 21)` | 0 | 3 | 3 | 1 |
 | **`docker.io/library/ubuntu:24.04 + openjdk-21-jre-headless`** | **0** | **1** | **38** | **6** |
-| `docker.io/library/debian:12-slim + Temurin 21 JRE` | 3 | 39 | 71 | 13 |
+| `docker.io/library/debian:12-slim + Temurin 21 JRE` | 3 | 33 | 65 | 11 |
 | `docker.io/library/mongo:8.0` | 0 | 8 | 58 | 6 |
 
 ### java21-mongod-9.0:latest
@@ -116,10 +116,10 @@ and needs Docker and a signed in gh.
 | `docker.io/library/eclipse-temurin:21-jre` | 0 | 6 | 97 | 6 |
 | `cgr.dev/chainguard/jre:latest (newest Java, not 21)` | 0 | 3 | 3 | 1 |
 | **`docker.io/library/ubuntu:24.04 + openjdk-21-jre-headless`** | **0** | **1** | **38** | **6** |
-| `docker.io/library/debian:12-slim + Temurin 21 JRE` | 3 | 39 | 71 | 13 |
+| `docker.io/library/debian:12-slim + Temurin 21 JRE` | 3 | 33 | 65 | 11 |
 | `docker.io/library/mongo:9.0` | 0 | 9 | 89 | 5 |
 
-Known vulnerabilities for linux/amd64 found by Grype on 2026-12-18. Each CVE counts once. The first row is the image from this repository and the other rows are stock images that could stand in for it. Re-scanned daily. [Full findings](docs/security-status.md).
+Known vulnerabilities for linux/amd64 found by Grype on 2026-12-19. Each CVE counts once. The first row is the image from this repository and the other rows are stock images that could stand in for it. Re-scanned daily. [Full findings](docs/security-status.md).
 <!-- security-table:end -->
 
 Each build is a release in this repository with the image digests and a lock file listing every
