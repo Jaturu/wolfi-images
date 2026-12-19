@@ -72,7 +72,7 @@ and needs Docker and a signed in gh.
 | Image | Critical | High | Medium | Low |
 |---|---|---|---|---|
 | **`ghcr.io/jaturu/mongod:8.0`** | **0** | **3** | **0** | **1** |
-| `docker.io/library/mongo:8.0` | 0 | 8 | 58 | 6 |
+| `docker.io/library/mongo:8.0` | 0 | 8 | 57 | 7 |
 
 ### mongod:9.0
 
@@ -92,7 +92,7 @@ and needs Docker and a signed in gh.
 | Image | Critical | High | Medium | Low |
 |---|---|---|---|---|
 | `ghcr.io/jaturu/java21-jre-headless:latest` | 0 | 3 | 0 | 1 |
-| `docker.io/library/eclipse-temurin:21-jre` | 0 | 6 | 97 | 6 |
+| `docker.io/library/eclipse-temurin:21-jre` | 0 | 6 | 98 | 6 |
 | `cgr.dev/chainguard/jre:latest (newest Java, not 21)` | 0 | 3 | 3 | 1 |
 | **`docker.io/library/ubuntu:24.04 + openjdk-21-jre-headless`** | **0** | **1** | **38** | **6** |
 | `docker.io/library/debian:12-slim + Temurin 21 JRE` | 3 | 33 | 65 | 11 |
@@ -102,18 +102,18 @@ and needs Docker and a signed in gh.
 | Image | Critical | High | Medium | Low |
 |---|---|---|---|---|
 | `ghcr.io/jaturu/java21-mongod-8.0:latest` | 0 | 3 | 0 | 1 |
-| `docker.io/library/eclipse-temurin:21-jre` | 0 | 6 | 97 | 6 |
+| `docker.io/library/eclipse-temurin:21-jre` | 0 | 6 | 98 | 6 |
 | `cgr.dev/chainguard/jre:latest (newest Java, not 21)` | 0 | 3 | 3 | 1 |
 | **`docker.io/library/ubuntu:24.04 + openjdk-21-jre-headless`** | **0** | **1** | **38** | **6** |
 | `docker.io/library/debian:12-slim + Temurin 21 JRE` | 3 | 33 | 65 | 11 |
-| `docker.io/library/mongo:8.0` | 0 | 8 | 58 | 6 |
+| `docker.io/library/mongo:8.0` | 0 | 8 | 57 | 7 |
 
 ### java21-mongod-9.0:latest
 
 | Image | Critical | High | Medium | Low |
 |---|---|---|---|---|
 | `ghcr.io/jaturu/java21-mongod-9.0:latest` | 0 | 3 | 0 | 1 |
-| `docker.io/library/eclipse-temurin:21-jre` | 0 | 6 | 97 | 6 |
+| `docker.io/library/eclipse-temurin:21-jre` | 0 | 6 | 98 | 6 |
 | `cgr.dev/chainguard/jre:latest (newest Java, not 21)` | 0 | 3 | 3 | 1 |
 | **`docker.io/library/ubuntu:24.04 + openjdk-21-jre-headless`** | **0** | **1** | **38** | **6** |
 | `docker.io/library/debian:12-slim + Temurin 21 JRE` | 3 | 33 | 65 | 11 |
