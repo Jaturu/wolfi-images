@@ -69,6 +69,18 @@ def table(rows: list[tuple[str, tuple[int, ...]]]) -> list[str]:
     return out
 
 
+def not_counted(entry: dict) -> list[str]:
+    """What the scan of an image cannot see, for the image's table and findings."""
+    package = next((f[4:-5] for f in entry["own"] if f.startswith("pkg-")), "")
+    if package == "mongosh":
+        return ["Not counted: the npm modules bundled into mongosh.", ""]
+    if not package:
+        return []
+    link = f"https://github.com/Jaturu/mongodb-wolfi/blob/main/docs/security-status.md#{package.replace('.', '')}"
+    return ["Not counted: the libraries compiled into `mongod`, here or in the stock `mongo` image. "
+            f"[mongodb-wolfi]({link}) lists them.", ""]
+
+
 def scanned_on(doc: dict) -> str:
     return ((doc.get("descriptor") or {}).get("timestamp") or "")[:10]
 
@@ -84,8 +96,8 @@ def render(manifest: list[dict], scans: Path) -> tuple[str, str, list[dict]]:
         own = findings(own_docs)
         rows = [(f"`{image}`", count(own))]
         rows += [(f"`{cell(r['label'])}`", count(findings([load(r["file"])]))) for r in entry["refs"]]
-        readme += [f"### {entry['image']}", ""] + table(rows) + [""]
-        status += [f"## {entry['image']}", "", *findings_table(own, dev_docs)]
+        readme += [f"### {entry['image']}", ""] + table(rows) + ["", *not_counted(entry)]
+        status += [f"## {entry['image']}", "", *not_counted(entry), *findings_table(own, dev_docs)]
         vex = findings(own_docs, "ignoredMatches")
         if vex:
             status += ["", "Not affected according to mongodb-wolfi's VEX, not counted:", ""]

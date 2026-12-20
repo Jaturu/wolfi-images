@@ -58,13 +58,11 @@ read.
 
 ## Security
 
-A daily rescan checks the newest image of each folder against current vulnerability data. mongod
-is matched by its MongoDB version through its package SBOM from mongodb-wolfi. The counts do not
-cover the libraries compiled into mongod or the npm modules bundled into mongosh.
-[mongodb-wolfi](https://github.com/Jaturu/mongodb-wolfi#security) lists mongod's. Each table compares one of
-our images with stock images that could take its place. A fixable High or Critical finding in our
-images opens an issue. `./rescan.sh out && ./rescan.py out` runs the same rescan locally
-and needs Docker and a signed in gh.
+A daily rescan checks the newest image of each folder against current vulnerability data. mongod is
+matched by its MongoDB version through its package SBOM from mongodb-wolfi. A note under a table
+says what its counts leave out. Each table compares one of our images with stock images that could
+take its place. A fixable High or Critical finding in our images opens an issue. `./rescan.sh out &&
+./rescan.py out` runs the same rescan locally and needs Docker and a signed in gh.
 
 <!-- security-table:start -->
 ### mongod:8.0
@@ -74,6 +72,8 @@ and needs Docker and a signed in gh.
 | **`ghcr.io/jaturu/mongod:8.0`** | **0** | **1** | **0** | **1** |
 | `docker.io/library/mongo:8.0` | 0 | 8 | 55 | 7 |
 
+Not counted: the libraries compiled into `mongod`, here or in the stock `mongo` image. [mongodb-wolfi](https://github.com/Jaturu/mongodb-wolfi/blob/main/docs/security-status.md#mongod-80) lists them.
+
 ### mongod:9.0
 
 | Image | Critical | High | Medium | Low |
@@ -81,11 +81,15 @@ and needs Docker and a signed in gh.
 | **`ghcr.io/jaturu/mongod:9.0`** | **0** | **1** | **0** | **1** |
 | `docker.io/library/mongo:9.0` | 0 | 9 | 88 | 5 |
 
+Not counted: the libraries compiled into `mongod`, here or in the stock `mongo` image. [mongodb-wolfi](https://github.com/Jaturu/mongodb-wolfi/blob/main/docs/security-status.md#mongod-90) lists them.
+
 ### mongosh:2.14
 
 | Image | Critical | High | Medium | Low |
 |---|---|---|---|---|
 | **`ghcr.io/jaturu/mongosh:2.14`** | **0** | **1** | **0** | **1** |
+
+Not counted: the npm modules bundled into mongosh.
 
 ### java21-jre-headless:latest
 
@@ -108,6 +112,8 @@ and needs Docker and a signed in gh.
 | `docker.io/library/debian:12-slim + Temurin 21 JRE` | 3 | 33 | 65 | 11 |
 | `docker.io/library/mongo:8.0` | 0 | 8 | 55 | 7 |
 
+Not counted: the libraries compiled into `mongod`, here or in the stock `mongo` image. [mongodb-wolfi](https://github.com/Jaturu/mongodb-wolfi/blob/main/docs/security-status.md#mongod-80) lists them.
+
 ### java21-mongod-9.0:latest
 
 | Image | Critical | High | Medium | Low |
@@ -118,6 +124,8 @@ and needs Docker and a signed in gh.
 | `docker.io/library/ubuntu:24.04 + openjdk-21-jre-headless` | 0 | 1 | 41 | 6 |
 | `docker.io/library/debian:12-slim + Temurin 21 JRE` | 3 | 33 | 65 | 11 |
 | `docker.io/library/mongo:9.0` | 0 | 9 | 88 | 5 |
+
+Not counted: the libraries compiled into `mongod`, here or in the stock `mongo` image. [mongodb-wolfi](https://github.com/Jaturu/mongodb-wolfi/blob/main/docs/security-status.md#mongod-90) lists them.
 
 Known vulnerabilities for linux/amd64 found by Grype on 2026-12-20. Each CVE counts once. The first row is the image from this repository and the other rows are stock images that could stand in for it. Re-scanned daily. [Full findings](docs/security-status.md).
 <!-- security-table:end -->

@@ -4,6 +4,8 @@ Grype re-scanned the newest images on 2026-12-20, linux/amd64. rescan.yml rewrit
 
 ## mongod:8.0
 
+Not counted: the libraries compiled into `mongod`, here or in the stock `mongo` image. [mongodb-wolfi](https://github.com/Jaturu/mongodb-wolfi/blob/main/docs/security-status.md#mongod-80) lists them.
+
 | CVE | Severity | Packages | Fixed in |
 |---|---|---|---|
 | CVE-2026-146837 | High | glibc-2.44 2.44-r35 | No fix yet |
@@ -16,6 +18,8 @@ Not affected according to mongodb-wolfi's VEX, not counted:
 
 ## mongod:9.0
 
+Not counted: the libraries compiled into `mongod`, here or in the stock `mongo` image. [mongodb-wolfi](https://github.com/Jaturu/mongodb-wolfi/blob/main/docs/security-status.md#mongod-90) lists them.
+
 | CVE | Severity | Packages | Fixed in |
 |---|---|---|---|
 | CVE-2026-146837 | High | glibc-2.44 2.44-r37 | No fix yet |
@@ -27,6 +31,8 @@ Not affected according to mongodb-wolfi's VEX, not counted:
 - CVE-2014-8180 in mongod-9.0 9.0.9-r0
 
 ## mongosh:2.14
+
+Not counted: the npm modules bundled into mongosh.
 
 | CVE | Severity | Packages | Fixed in |
 |---|---|---|---|
@@ -42,6 +48,8 @@ Not affected according to mongodb-wolfi's VEX, not counted:
 
 ## java21-mongod-8.0:latest
 
+Not counted: the libraries compiled into `mongod`, here or in the stock `mongo` image. [mongodb-wolfi](https://github.com/Jaturu/mongodb-wolfi/blob/main/docs/security-status.md#mongod-80) lists them.
+
 | CVE | Severity | Packages | Fixed in |
 |---|---|---|---|
 | CVE-2026-146837 | High | glibc-2.44 2.44-r35 | No fix yet |
@@ -53,6 +61,8 @@ Not affected according to mongodb-wolfi's VEX, not counted:
 - CVE-2014-8180 in mongod-8.0 8.0.40-r0
 
 ## java21-mongod-9.0:latest
+
+Not counted: the libraries compiled into `mongod`, here or in the stock `mongo` image. [mongodb-wolfi](https://github.com/Jaturu/mongodb-wolfi/blob/main/docs/security-status.md#mongod-90) lists them.
 
 | CVE | Severity | Packages | Fixed in |
 |---|---|---|---|
