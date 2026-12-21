@@ -1,6 +1,6 @@
 # mongod
 
-![Version: 0.1.2](https://img.shields.io/badge/Version-0.1.2-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 8.0.38-r0](https://img.shields.io/badge/AppVersion-8.0.38--r0-informational?style=flat-square)
+![Version: 0.1.3](https://img.shields.io/badge/Version-0.1.3-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 8.0.40-r0](https://img.shields.io/badge/AppVersion-8.0.40--r0-informational?style=flat-square)
 
 A single MongoDB 8.0 mongod on Wolfi, from the minimal ghcr.io/jaturu/mongod image, with persistent storage and a locked down pod.
 
@@ -13,7 +13,7 @@ client in.
 ## Install
 
 ```sh
-helm install mongod oci://ghcr.io/jaturu/charts/mongod --version 0.1.2 \
+helm install mongod oci://ghcr.io/jaturu/charts/mongod --version 0.1.3 \
   --namespace db --create-namespace
 ```
 
@@ -21,7 +21,7 @@ or from the Helm repository:
 
 ```sh
 helm repo add wolfi-images https://jaturu.github.io/wolfi-images
-helm install mongod wolfi-images/mongod --version 0.1.2 --namespace db --create-namespace
+helm install mongod wolfi-images/mongod --version 0.1.3 --namespace db --create-namespace
 ```
 
 Set `image.tag` to a dated tag such as `8.0.38-r0-20261201`, or `image.digest`, for an image that

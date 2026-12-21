@@ -6,7 +6,7 @@ tests:
     asserts:
       - equal:
           path: spec.template.spec.containers[0].image
-          value: ghcr.io/jaturu/mongod:8.0.38-r0
+          value: ghcr.io/jaturu/mongod:8.0.40-r0
 
   - it: prefers a digest over the tag
     set:
