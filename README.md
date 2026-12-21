@@ -99,7 +99,7 @@ Not counted: the npm modules bundled into mongosh.
 | `docker.io/library/eclipse-temurin:21-jre` | 0 | 6 | 102 | 6 |
 | `cgr.dev/chainguard/jre:latest (newest Java, not 21)` | 0 | 1 | 3 | 1 |
 | `docker.io/library/ubuntu:24.04 + openjdk-21-jre-headless` | 0 | 1 | 41 | 6 |
-| `docker.io/library/debian:12-slim + Temurin 21 JRE` | 3 | 33 | 65 | 11 |
+| `docker.io/library/debian:12-slim + Temurin 21 JRE` | 3 | 25 | 61 | 11 |
 
 ### java21-mongod-8.0:latest
 
@@ -109,7 +109,7 @@ Not counted: the npm modules bundled into mongosh.
 | `docker.io/library/eclipse-temurin:21-jre` | 0 | 6 | 102 | 6 |
 | `cgr.dev/chainguard/jre:latest (newest Java, not 21)` | 0 | 1 | 3 | 1 |
 | `docker.io/library/ubuntu:24.04 + openjdk-21-jre-headless` | 0 | 1 | 41 | 6 |
-| `docker.io/library/debian:12-slim + Temurin 21 JRE` | 3 | 33 | 65 | 11 |
+| `docker.io/library/debian:12-slim + Temurin 21 JRE` | 3 | 25 | 61 | 11 |
 | `docker.io/library/mongo:8.0` | 0 | 8 | 55 | 7 |
 
 Not counted: the libraries compiled into `mongod`, here or in the stock `mongo` image. [mongodb-wolfi](https://github.com/Jaturu/mongodb-wolfi/blob/main/docs/security-status.md#mongod-80) lists them.
@@ -122,7 +122,7 @@ Not counted: the libraries compiled into `mongod`, here or in the stock `mongo` 
 | `docker.io/library/eclipse-temurin:21-jre` | 0 | 6 | 102 | 6 |
 | `cgr.dev/chainguard/jre:latest (newest Java, not 21)` | 0 | 1 | 3 | 1 |
 | `docker.io/library/ubuntu:24.04 + openjdk-21-jre-headless` | 0 | 1 | 41 | 6 |
-| `docker.io/library/debian:12-slim + Temurin 21 JRE` | 3 | 33 | 65 | 11 |
+| `docker.io/library/debian:12-slim + Temurin 21 JRE` | 3 | 25 | 61 | 11 |
 | `docker.io/library/mongo:9.0` | 0 | 9 | 88 | 5 |
 
 Not counted: the libraries compiled into `mongod`, here or in the stock `mongo` image. [mongodb-wolfi](https://github.com/Jaturu/mongodb-wolfi/blob/main/docs/security-status.md#mongod-90) lists them.
