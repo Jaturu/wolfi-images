@@ -9,6 +9,7 @@ Not counted: the libraries compiled into `mongod`, here or in the stock `mongo` 
 | CVE | Severity | Packages | Fixed in |
 |---|---|---|---|
 | CVE-2026-146837 | High | glibc-2.44 2.44-r35 | No fix yet |
+| CVE-2026-152923 | Medium | sqlite-libs 3.55.0-r0 | No fix yet |
 | CVE-2026-145112 | Low | glibc-2.44 2.44-r35 | No fix yet |
 
 Not affected according to mongodb-wolfi's VEX, not counted:
@@ -23,6 +24,7 @@ Not counted: the libraries compiled into `mongod`, here or in the stock `mongo` 
 | CVE | Severity | Packages | Fixed in |
 |---|---|---|---|
 | CVE-2026-146837 | High | glibc-2.44 2.44-r37 | No fix yet |
+| CVE-2026-152923 | Medium | sqlite-libs 3.55.0-r0 | No fix yet |
 | CVE-2026-145112 | Low | glibc-2.44 2.44-r37 | No fix yet |
 
 Not affected according to mongodb-wolfi's VEX, not counted:
@@ -53,6 +55,7 @@ Not counted: the libraries compiled into `mongod`, here or in the stock `mongo` 
 | CVE | Severity | Packages | Fixed in |
 |---|---|---|---|
 | CVE-2026-146837 | High | glibc-2.44 2.44-r35 | No fix yet |
+| CVE-2026-152923 | Medium | sqlite-libs 3.55.0-r0 | No fix yet |
 | CVE-2026-145112 | Low | glibc-2.44 2.44-r35 | No fix yet |
 
 Not affected according to mongodb-wolfi's VEX, not counted:
@@ -67,6 +70,7 @@ Not counted: the libraries compiled into `mongod`, here or in the stock `mongo` 
 | CVE | Severity | Packages | Fixed in |
 |---|---|---|---|
 | CVE-2026-146837 | High | glibc-2.44 2.44-r37 | No fix yet |
+| CVE-2026-152923 | Medium | sqlite-libs 3.55.0-r0 | No fix yet |
 | CVE-2026-145112 | Low | glibc-2.44 2.44-r37 | No fix yet |
 
 Not affected according to mongodb-wolfi's VEX, not counted:
