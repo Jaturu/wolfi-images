@@ -8,7 +8,11 @@ Not counted: the libraries compiled into `mongod`, here or in the stock `mongo` 
 
 | CVE | Severity | Packages | Fixed in |
 |---|---|---|---|
+| CVE-2026-154739 | High | sqlite-libs 3.55.0-r0 | No fix yet |
+| CVE-2026-154740 | High | sqlite-libs 3.55.0-r0 | No fix yet |
 | CVE-2026-152923 | Medium | sqlite-libs 3.55.0-r0 | No fix yet |
+| CVE-2026-154741 | Medium | sqlite-libs 3.55.0-r0 | No fix yet |
+| CVE-2026-154742 | Medium | sqlite-libs 3.55.0-r0 | No fix yet |
 
 Not affected according to mongodb-wolfi's VEX, not counted:
 
@@ -21,7 +25,11 @@ Not counted: the libraries compiled into `mongod`, here or in the stock `mongo` 
 
 | CVE | Severity | Packages | Fixed in |
 |---|---|---|---|
+| CVE-2026-154739 | High | sqlite-libs 3.55.0-r0 | No fix yet |
+| CVE-2026-154740 | High | sqlite-libs 3.55.0-r0 | No fix yet |
 | CVE-2026-152923 | Medium | sqlite-libs 3.55.0-r0 | No fix yet |
+| CVE-2026-154741 | Medium | sqlite-libs 3.55.0-r0 | No fix yet |
+| CVE-2026-154742 | Medium | sqlite-libs 3.55.0-r0 | No fix yet |
 
 Not affected according to mongodb-wolfi's VEX, not counted:
 
@@ -44,7 +52,11 @@ Not counted: the libraries compiled into `mongod`, here or in the stock `mongo` 
 
 | CVE | Severity | Packages | Fixed in |
 |---|---|---|---|
+| CVE-2026-154739 | High | sqlite-libs 3.55.0-r0 | No fix yet |
+| CVE-2026-154740 | High | sqlite-libs 3.55.0-r0 | No fix yet |
 | CVE-2026-152923 | Medium | sqlite-libs 3.55.0-r0 | No fix yet |
+| CVE-2026-154741 | Medium | sqlite-libs 3.55.0-r0 | No fix yet |
+| CVE-2026-154742 | Medium | sqlite-libs 3.55.0-r0 | No fix yet |
 
 Not affected according to mongodb-wolfi's VEX, not counted:
 
@@ -57,7 +69,11 @@ Not counted: the libraries compiled into `mongod`, here or in the stock `mongo` 
 
 | CVE | Severity | Packages | Fixed in |
 |---|---|---|---|
+| CVE-2026-154739 | High | sqlite-libs 3.55.0-r0 | No fix yet |
+| CVE-2026-154740 | High | sqlite-libs 3.55.0-r0 | No fix yet |
 | CVE-2026-152923 | Medium | sqlite-libs 3.55.0-r0 | No fix yet |
+| CVE-2026-154741 | Medium | sqlite-libs 3.55.0-r0 | No fix yet |
+| CVE-2026-154742 | Medium | sqlite-libs 3.55.0-r0 | No fix yet |
 
 Not affected according to mongodb-wolfi's VEX, not counted:
 
