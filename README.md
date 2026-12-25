@@ -26,11 +26,11 @@ The rescan keeps this list of tags current:
 | Image | Moving tags | Newest fixed tag |
 |---|---|---|
 | [`ghcr.io/jaturu/mongod`](images/mongod) | `8.0`, `8.0.40-r0` | `8.0.40-r0-20261224` |
-| [`ghcr.io/jaturu/mongod`](images/mongod) | `9.0`, `9.0.9-r0` | `9.0.9-r0-20261218.1` |
+| [`ghcr.io/jaturu/mongod`](images/mongod) | `9.0`, `9.0.9-r0` | `9.0.9-r0-20261225` |
 | [`ghcr.io/jaturu/mongosh`](images/mongosh) | `2.14`, `2.14.4-r1` | `2.14.4-r1-20261220` |
 | [`ghcr.io/jaturu/java21-jre-headless`](images/java21-jre-headless) | `latest`, `21.0.13.1-r3` | `21.0.13.1-r3-20261224` |
 | [`ghcr.io/jaturu/java21-mongod-8.0`](images/java21-mongod) | `latest`, `21.0.13.1-r3-8.0.40-r0` | `21.0.13.1-r3-8.0.40-r0-20261224` |
-| [`ghcr.io/jaturu/java21-mongod-9.0`](images/java21-mongod) | `latest`, `21.0.13.1-r2-9.0.9-r0` | `21.0.13.1-r2-9.0.9-r0-20261218.1` |
+| [`ghcr.io/jaturu/java21-mongod-9.0`](images/java21-mongod) | `latest`, `21.0.13.1-r3-9.0.9-r0` | `21.0.13.1-r3-9.0.9-r0-20261225` |
 <!-- image-tags:end -->
 
 Moving tags follow each new build. A fixed tag ends in the UTC build date and never moves. A
@@ -78,7 +78,7 @@ Not counted: the libraries compiled into `mongod`, here or in the stock `mongo` 
 
 | Image | Critical | High | Medium | Low |
 |---|---|---|---|---|
-| **`ghcr.io/jaturu/mongod:9.0`** | **0** | **1** | **1** | **0** |
+| **`ghcr.io/jaturu/mongod:9.0`** | **0** | **0** | **1** | **0** |
 | `docker.io/library/mongo:9.0` | 0 | 9 | 89 | 5 |
 
 Not counted: the libraries compiled into `mongod`, here or in the stock `mongo` image. [mongodb-wolfi](https://github.com/Jaturu/mongodb-wolfi/blob/main/docs/security-status.md#mongod-90) lists them.
@@ -118,16 +118,16 @@ Not counted: the libraries compiled into `mongod`, here or in the stock `mongo` 
 
 | Image | Critical | High | Medium | Low |
 |---|---|---|---|---|
-| `ghcr.io/jaturu/java21-mongod-9.0:latest` | 0 | 1 | 1 | 0 |
+| **`ghcr.io/jaturu/java21-mongod-9.0:latest`** | **0** | **0** | **1** | **0** |
 | `docker.io/library/eclipse-temurin:21-jre` | 0 | 6 | 112 | 6 |
-| **`cgr.dev/chainguard/jre:latest (newest Java, not 21)`** | **0** | **0** | **3** | **0** |
+| `cgr.dev/chainguard/jre:latest (newest Java, not 21)` | 0 | 0 | 3 | 0 |
 | `docker.io/library/ubuntu:24.04 + openjdk-21-jre-headless` | 0 | 1 | 50 | 6 |
 | `docker.io/library/debian:12-slim + Temurin 21 JRE` | 3 | 26 | 61 | 11 |
 | `docker.io/library/mongo:9.0` | 0 | 9 | 89 | 5 |
 
 Not counted: the libraries compiled into `mongod`, here or in the stock `mongo` image. [mongodb-wolfi](https://github.com/Jaturu/mongodb-wolfi/blob/main/docs/security-status.md#mongod-90) lists them.
 
-Known vulnerabilities for linux/amd64 found by Grype on 2026-12-24. Each CVE counts once. The first row is the image from this repository and the other rows are stock images that could stand in for it. Re-scanned daily. [Full findings](docs/security-status.md).
+Known vulnerabilities for linux/amd64 found by Grype on 2026-12-25. Each CVE counts once. The first row is the image from this repository and the other rows are stock images that could stand in for it. Re-scanned daily. [Full findings](docs/security-status.md).
 <!-- security-table:end -->
 
 Each build is a release in this repository with the image digests and a lock file listing every
