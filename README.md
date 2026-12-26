@@ -70,7 +70,7 @@ take its place. A fixable High or Critical finding in our images opens an issue.
 | Image | Critical | High | Medium | Low |
 |---|---|---|---|---|
 | **`ghcr.io/jaturu/mongod:8.0`** | **0** | **2** | **3** | **0** |
-| `docker.io/library/mongo:8.0` | 0 | 8 | 54 | 7 |
+| `docker.io/library/mongo:8.0` | 0 | 8 | 55 | 7 |
 
 Not counted: the libraries compiled into `mongod`, here or in the stock `mongo` image. [mongodb-wolfi](https://github.com/Jaturu/mongodb-wolfi/blob/main/docs/security-status.md#mongod-80) lists them.
 
@@ -79,7 +79,7 @@ Not counted: the libraries compiled into `mongod`, here or in the stock `mongo` 
 | Image | Critical | High | Medium | Low |
 |---|---|---|---|---|
 | **`ghcr.io/jaturu/mongod:9.0`** | **0** | **2** | **3** | **0** |
-| `docker.io/library/mongo:9.0` | 0 | 9 | 88 | 5 |
+| `docker.io/library/mongo:9.0` | 0 | 9 | 89 | 5 |
 
 Not counted: the libraries compiled into `mongod`, here or in the stock `mongo` image. [mongodb-wolfi](https://github.com/Jaturu/mongodb-wolfi/blob/main/docs/security-status.md#mongod-90) lists them.
 
@@ -96,9 +96,9 @@ Not counted: the npm modules bundled into mongosh.
 | Image | Critical | High | Medium | Low |
 |---|---|---|---|---|
 | **`ghcr.io/jaturu/java21-jre-headless:latest`** | **0** | **0** | **0** | **0** |
-| `docker.io/library/eclipse-temurin:21-jre` | 0 | 6 | 111 | 6 |
+| `docker.io/library/eclipse-temurin:21-jre` | 0 | 6 | 112 | 6 |
 | `cgr.dev/chainguard/jre:latest (newest Java, not 21)` | 0 | 0 | 3 | 0 |
-| `docker.io/library/ubuntu:24.04 + openjdk-21-jre-headless` | 0 | 1 | 50 | 6 |
+| `docker.io/library/ubuntu:24.04 + openjdk-21-jre-headless` | 0 | 1 | 51 | 6 |
 | `docker.io/library/debian:12-slim + Temurin 21 JRE` | 3 | 26 | 61 | 11 |
 
 ### java21-mongod-8.0:latest
@@ -106,11 +106,11 @@ Not counted: the npm modules bundled into mongosh.
 | Image | Critical | High | Medium | Low |
 |---|---|---|---|---|
 | `ghcr.io/jaturu/java21-mongod-8.0:latest` | 0 | 2 | 3 | 0 |
-| `docker.io/library/eclipse-temurin:21-jre` | 0 | 6 | 111 | 6 |
+| `docker.io/library/eclipse-temurin:21-jre` | 0 | 6 | 112 | 6 |
 | **`cgr.dev/chainguard/jre:latest (newest Java, not 21)`** | **0** | **0** | **3** | **0** |
-| `docker.io/library/ubuntu:24.04 + openjdk-21-jre-headless` | 0 | 1 | 50 | 6 |
+| `docker.io/library/ubuntu:24.04 + openjdk-21-jre-headless` | 0 | 1 | 51 | 6 |
 | `docker.io/library/debian:12-slim + Temurin 21 JRE` | 3 | 26 | 61 | 11 |
-| `docker.io/library/mongo:8.0` | 0 | 8 | 54 | 7 |
+| `docker.io/library/mongo:8.0` | 0 | 8 | 55 | 7 |
 
 Not counted: the libraries compiled into `mongod`, here or in the stock `mongo` image. [mongodb-wolfi](https://github.com/Jaturu/mongodb-wolfi/blob/main/docs/security-status.md#mongod-80) lists them.
 
@@ -119,11 +119,11 @@ Not counted: the libraries compiled into `mongod`, here or in the stock `mongo` 
 | Image | Critical | High | Medium | Low |
 |---|---|---|---|---|
 | `ghcr.io/jaturu/java21-mongod-9.0:latest` | 0 | 2 | 3 | 0 |
-| `docker.io/library/eclipse-temurin:21-jre` | 0 | 6 | 111 | 6 |
+| `docker.io/library/eclipse-temurin:21-jre` | 0 | 6 | 112 | 6 |
 | **`cgr.dev/chainguard/jre:latest (newest Java, not 21)`** | **0** | **0** | **3** | **0** |
-| `docker.io/library/ubuntu:24.04 + openjdk-21-jre-headless` | 0 | 1 | 50 | 6 |
+| `docker.io/library/ubuntu:24.04 + openjdk-21-jre-headless` | 0 | 1 | 51 | 6 |
 | `docker.io/library/debian:12-slim + Temurin 21 JRE` | 3 | 26 | 61 | 11 |
-| `docker.io/library/mongo:9.0` | 0 | 9 | 88 | 5 |
+| `docker.io/library/mongo:9.0` | 0 | 9 | 89 | 5 |
 
 Not counted: the libraries compiled into `mongod`, here or in the stock `mongo` image. [mongodb-wolfi](https://github.com/Jaturu/mongodb-wolfi/blob/main/docs/security-status.md#mongod-90) lists them.
 
