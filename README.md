@@ -25,11 +25,11 @@ The rescan keeps this list of tags current:
 <!-- image-tags:start -->
 | Image | Moving tags | Newest fixed tag |
 |---|---|---|
-| [`ghcr.io/jaturu/mongod`](images/mongod) | `8.0`, `8.0.40-r0` | `8.0.40-r0-20261224` |
+| [`ghcr.io/jaturu/mongod`](images/mongod) | `8.0`, `8.0.40-r0` | `8.0.40-r0-20261231` |
 | [`ghcr.io/jaturu/mongod`](images/mongod) | `9.0`, `9.0.9-r0` | `9.0.9-r0-20261225` |
 | [`ghcr.io/jaturu/mongosh`](images/mongosh) | `2.14`, `2.14.4-r1` | `2.14.4-r1-20261227` |
-| [`ghcr.io/jaturu/java21-jre-headless`](images/java21-jre-headless) | `latest`, `21.0.13.1-r3` | `21.0.13.1-r3-20261224` |
-| [`ghcr.io/jaturu/java21-mongod-8.0`](images/java21-mongod) | `latest`, `21.0.13.1-r3-8.0.40-r0` | `21.0.13.1-r3-8.0.40-r0-20261224` |
+| [`ghcr.io/jaturu/java21-jre-headless`](images/java21-jre-headless) | `latest`, `21.0.13.1-r3` | `21.0.13.1-r3-20261231` |
+| [`ghcr.io/jaturu/java21-mongod-8.0`](images/java21-mongod) | `latest`, `21.0.13.1-r3-8.0.40-r0` | `21.0.13.1-r3-8.0.40-r0-20261231` |
 | [`ghcr.io/jaturu/java21-mongod-9.0`](images/java21-mongod) | `latest`, `21.0.13.1-r3-9.0.9-r0` | `21.0.13.1-r3-9.0.9-r0-20261225` |
 <!-- image-tags:end -->
 
@@ -127,7 +127,7 @@ Not counted: the libraries compiled into `mongod`, here or in the stock `mongo` 
 
 Not counted: the libraries compiled into `mongod`, here or in the stock `mongo` image. [mongodb-wolfi](https://github.com/Jaturu/mongodb-wolfi/blob/main/docs/security-status.md#mongod-90) lists them.
 
-Known vulnerabilities for linux/amd64 found by Grype on 2026-12-30. Each CVE counts once. The first row is the image from this repository and the other rows are stock images that could stand in for it. Re-scanned daily. [Full findings](docs/security-status.md).
+Known vulnerabilities for linux/amd64 found by Grype on 2026-12-31. Each CVE counts once. The first row is the image from this repository and the other rows are stock images that could stand in for it. Re-scanned daily. [Full findings](docs/security-status.md).
 <!-- security-table:end -->
 
 Each build is a release in this repository with the image digests and a lock file listing every
